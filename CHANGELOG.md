@@ -1,4 +1,4 @@
-## 0.1.1-wip
+## 0.1.1
 
 - Support Dart language versions 3.11 through 3.14,
   which have the same keywords as Dart 3.10.
