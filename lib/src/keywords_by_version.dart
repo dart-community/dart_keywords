@@ -23,6 +23,27 @@ import 'keyword.dart';
 /// }
 /// ```
 ///
+/// ## Language versions before Dart 2.8
+///
+/// Language versioning was introduced in Dart 2.8.
+/// For earlier language versions, this package describes
+/// the language as implemented by the Dart SDK release of the same version.
+/// For example, it reports `mixin` as a keyword from Dart 2.0,
+/// as that's when Dart SDKs began reserving it.
+///
+/// Dart SDKs from 2.8 until Dart 3 accept code at these earlier versions,
+/// but don't always treat it the same way.
+/// A language version only turns off the language features released after it,
+/// and these SDKs consider every feature released from Dart 2.0 to 2.5
+/// part of language version 2.0.
+/// Earlier features, such as enums, are never turned off.
+/// Changes that weren't tied to a language version
+/// apply to code at every language version.
+/// For example, `async` became usable as an identifier anywhere in Dart 2.4,
+/// so later Dart SDKs accept it as one even in code that
+/// opts into an earlier language version.
+/// Dart 3 SDKs require a language version of 2.12 or later.
+///
 /// [language version]: https://dart.dev/to/language-version
 final class DartKeywords {
   /// The latest language version that [DartKeywords.forVersion] supports,
@@ -32,6 +53,10 @@ final class DartKeywords {
   static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
 
   /// The earliest language version that [DartKeywords.forVersion] supports.
+  ///
+  /// For versions before language versioning was introduced in Dart 2.8,
+  /// this package describes the Dart SDK release of the same version,
+  /// as explained in the [DartKeywords] docs.
   static const LanguageVersion earliestSupportedLanguageVersion = .literal(
     1,
     0,

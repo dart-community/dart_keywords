@@ -48,6 +48,10 @@ abstract final class DartKeyword {
   /// For example, `mixin` was introduced in Dart 2.0,
   /// ahead of mixin declarations in Dart 2.1.
   ///
+  /// For a keyword introduced before language versioning existed in Dart 2.8,
+  /// this is the Dart SDK release that introduced it.
+  /// To learn more, check out the [DartKeywords] docs.
+  ///
   /// [language version]: https://dart.dev/to/language-version
   @useResult
   LanguageVersion get introducedVersion;
