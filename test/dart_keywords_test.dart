@@ -5,16 +5,21 @@ import 'package:test/test.dart';
 void main() {
   group('Dart keywords', () {
     test('Dart 3.11 through 3.14 have the same keywords as 3.10', () {
-      Map<String, DartKeywordReserveType> keywordRestrictions(int minor) => {
-        for (final keyword in DartKeywords.forVersion(
-          LanguageVersion(3, minor),
-        ).allKeywords)
+      Map<String, DartKeywordReserveType> keywordRestrictions(
+        LanguageVersion version,
+      ) => {
+        for (final keyword in DartKeywords.forVersion(version).allKeywords)
           keyword.name: keyword.reserveType,
       };
 
-      final baseline = keywordRestrictions(10);
-      for (var minor = 11; minor <= 14; minor++) {
-        expect(keywordRestrictions(minor), baseline, reason: 'Dart 3.$minor');
+      final baseline = keywordRestrictions(const .literal(3, 10));
+      for (final version in const <LanguageVersion>[
+        .literal(3, 11),
+        .literal(3, 12),
+        .literal(3, 13),
+        .literal(3, 14),
+      ]) {
+        expect(keywordRestrictions(version), baseline, reason: 'Dart $version');
       }
     });
 
@@ -22,9 +27,7 @@ void main() {
       const latest = DartKeywords.latestSupportedLanguageVersion;
       expect(DartKeywords.forLatest().languageVersion, latest);
       expect(
-        () => DartKeywords.forVersion(
-          LanguageVersion(latest.major, latest.minor + 1),
-        ),
+        () => DartKeywords.forVersion(const .literal(3, 15)),
         throwsArgumentError,
       );
     });

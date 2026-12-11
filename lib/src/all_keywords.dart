@@ -1,4 +1,3 @@
-import 'package:language_version/language_version.dart';
 import 'package:meta/meta.dart';
 
 import 'keyword.dart';
@@ -11,7 +10,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'abstract',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/abstract'),
     ],
@@ -19,7 +18,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'as',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/as'),
     ],
@@ -27,7 +26,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'assert',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/assert'),
     ],
@@ -35,7 +34,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'async',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 9),
+    introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/async'),
     ],
@@ -43,7 +42,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'await',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 9),
+    introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/await'),
     ],
@@ -51,7 +50,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'base',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(3, 0),
+    introducedVersion: const .literal(3, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/base'),
     ],
@@ -59,7 +58,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'break',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/break'),
     ],
@@ -67,7 +66,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'case',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/case'),
     ],
@@ -75,7 +74,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'catch',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/catch'),
     ],
@@ -83,7 +82,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'class',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/class'),
     ],
@@ -91,7 +90,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'const',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/const'),
     ],
@@ -99,7 +98,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'continue',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/continue'),
     ],
@@ -107,7 +106,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'covariant',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 22),
+    introducedVersion: const .literal(1, 22),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/covariant'),
     ],
@@ -115,7 +114,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'default',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/default'),
     ],
@@ -123,7 +122,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'deferred',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 6),
+    introducedVersion: const .literal(1, 6),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/deferred'),
     ],
@@ -131,7 +130,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'do',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/do'),
     ],
@@ -139,7 +138,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'dynamic',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/dynamic'),
     ],
@@ -147,7 +146,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'else',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/else'),
     ],
@@ -155,7 +154,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'enum',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 9),
+    introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/enum'),
     ],
@@ -163,7 +162,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'export',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/export'),
     ],
@@ -171,7 +170,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'extends',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/extends'),
     ],
@@ -179,7 +178,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'extension',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(2, 7),
+    introducedVersion: const .literal(2, 7),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/extension'),
       Uri.https('dart.dev', 'language/extension-types'),
@@ -188,7 +187,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'external',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/external'),
     ],
@@ -196,7 +195,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'factory',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/factory'),
     ],
@@ -204,7 +203,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'false',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/false'),
     ],
@@ -212,7 +211,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'final',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/final'),
       Uri.https('dart.dev', 'keyword/final-class'),
@@ -221,7 +220,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'finally',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/finally'),
     ],
@@ -229,7 +228,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'for',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/for'),
     ],
@@ -237,7 +236,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'Function',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/function'),
     ],
@@ -245,7 +244,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'get',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/get'),
     ],
@@ -253,7 +252,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'hide',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/hide'),
     ],
@@ -261,7 +260,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'if',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/if'),
     ],
@@ -269,7 +268,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'implements',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/implements'),
     ],
@@ -277,7 +276,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'import',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/import'),
     ],
@@ -285,7 +284,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'in',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/in'),
     ],
@@ -293,7 +292,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'interface',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/interface'),
     ],
@@ -301,7 +300,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'is',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/is'),
     ],
@@ -309,7 +308,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'late',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(2, 12),
+    introducedVersion: const .literal(2, 12),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/is'),
     ],
@@ -317,7 +316,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'library',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/library'),
     ],
@@ -325,7 +324,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'mixin',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(2, 1),
+    introducedVersion: const .literal(2, 1),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/mixin'),
     ],
@@ -333,8 +332,8 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'native',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
-    removedOrReplacedVersion: const LanguageVersion(2, 15),
+    introducedVersion: const .literal(1, 0),
+    removedOrReplacedVersion: const .literal(2, 15),
     documentationLinks: [
       Uri.https('github.com', 'dart-lang/sdk/issues/45451'),
     ],
@@ -342,7 +341,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'new',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/new'),
     ],
@@ -350,7 +349,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'null',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/null'),
     ],
@@ -358,7 +357,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'of',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/of'),
     ],
@@ -366,7 +365,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'on',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/on'),
     ],
@@ -374,7 +373,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'operator',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/operator'),
     ],
@@ -382,7 +381,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'part',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/part'),
     ],
@@ -390,7 +389,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'required',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(2, 12),
+    introducedVersion: const .literal(2, 12),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/required'),
     ],
@@ -398,7 +397,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'rethrow',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/rethrow'),
     ],
@@ -406,7 +405,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'return',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/return'),
     ],
@@ -414,7 +413,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'sealed',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(3, 0),
+    introducedVersion: const .literal(3, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/sealed'),
     ],
@@ -422,7 +421,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'set',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/set'),
     ],
@@ -430,7 +429,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'show',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/show'),
     ],
@@ -438,7 +437,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'static',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/static'),
     ],
@@ -446,7 +445,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'super',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/super'),
     ],
@@ -454,7 +453,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'switch',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/switch'),
     ],
@@ -462,7 +461,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'sync',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 9),
+    introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/sync'),
     ],
@@ -470,7 +469,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'this',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/this'),
     ],
@@ -478,7 +477,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'throw',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/throw'),
     ],
@@ -486,7 +485,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'true',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/true'),
     ],
@@ -494,7 +493,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'try',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/try'),
     ],
@@ -502,7 +501,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'type',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(3, 3),
+    introducedVersion: const .literal(3, 3),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/type'),
     ],
@@ -510,7 +509,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'typedef',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/typedef'),
     ],
@@ -518,7 +517,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'var',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/var'),
     ],
@@ -526,7 +525,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'void',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/void'),
     ],
@@ -534,7 +533,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'when',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(3, 0),
+    introducedVersion: const .literal(3, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/when'),
     ],
@@ -542,7 +541,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'with',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/with'),
     ],
@@ -550,7 +549,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'while',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/while'),
     ],
@@ -558,7 +557,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'yield',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const LanguageVersion(1, 0),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/yield'),
     ],

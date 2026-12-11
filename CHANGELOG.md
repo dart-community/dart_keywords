@@ -2,6 +2,7 @@
 
 - Require Dart 3.10 or later.
 - Support keyword lookups through Dart language version 3.14.
+- Require version `^0.1.2` of `package:language_version`.
 
 ## 0.1.0
 

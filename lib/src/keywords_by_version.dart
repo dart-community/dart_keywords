@@ -24,14 +24,13 @@ import 'keyword.dart';
 /// [language version]: https://dart.dev/to/language-version
 final class DartKeywords {
   /// The latest Dart language version supported by [DartKeywords.forVersion].
-  static const LanguageVersion latestSupportedLanguageVersion = LanguageVersion(
-    3,
-    14,
-  );
+  static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
 
   /// The earliest Dart language version supported by [DartKeywords.forVersion].
-  static const LanguageVersion earliestSupportedLanguageVersion =
-      LanguageVersion(1, 0);
+  static const LanguageVersion earliestSupportedLanguageVersion = .literal(
+    1,
+    0,
+  );
 
   /// The Dart language version for which this instance
   /// provides information about keywords for.

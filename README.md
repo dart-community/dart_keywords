@@ -10,8 +10,8 @@ first add it as a dependency in your `pubspec.yaml` file:
 dart pub add dart_keywords
 ```
 
-If you need information about a specific language version,
-you'll also need to add [`package:language_version`][] as a dependency:
+If you refer to the `LanguageVersion` type by name,
+also add [`package:language_version`][] as a dependency:
 
 ```shell
 dart pub add language_version
