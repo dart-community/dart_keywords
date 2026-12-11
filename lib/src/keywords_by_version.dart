@@ -118,9 +118,9 @@ final class DartKeywords {
 
   /// All keywords at [languageVersion].
   ///
-  /// The returned list should not be modified.
+  /// The returned list is unmodifiable.
   @useResult
-  List<DartKeyword> get allKeywords => _keywords.values.toList(growable: false);
+  List<DartKeyword> get allKeywords => .unmodifiableOf(_keywords.values);
 
   /// Returns the keyword named [name] at [languageVersion],
   /// or `null` if [name] isn't a keyword at that version.

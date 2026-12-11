@@ -25,6 +25,14 @@ void main() {
       }
     });
 
+    test('allKeywords returns an unmodifiable list', () {
+      final allKeywords = DartKeywords.forLatest().allKeywords;
+      expect(
+        () => allKeywords[0] = allKeywords[0],
+        throwsUnsupportedError,
+      );
+    });
+
     test('forLatest uses the upper bound of the supported range', () {
       const latest = DartKeywords.latestSupportedLanguageVersion;
       expect(DartKeywords.forLatest().languageVersion, latest);
@@ -191,6 +199,23 @@ void main() {
   });
 
   group('Keyword data', () {
+    test('the keyword data is unmodifiable', () {
+      expect(
+        () => internalKeywords[0] = internalKeywords[0],
+        throwsUnsupportedError,
+      );
+    });
+
+    test('documentation links are unmodifiable', () {
+      for (final entry in internalKeywords) {
+        expect(
+          () => entry.documentationLinks.add(Uri.https('example.com')),
+          throwsUnsupportedError,
+          reason: entry.name,
+        );
+      }
+    });
+
     test('entries have valid, non-overlapping version ranges', () {
       bool endsBy(InternalDartKeyword entry, LanguageVersion version) =>
           switch (entry.removedOrReplacedVersion) {

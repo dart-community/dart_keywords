@@ -38,6 +38,8 @@ abstract final class DartKeyword {
   /// such as `final` for both variables and classes,
   /// might have a link for each.
   /// If no documentation is available, the list is empty.
+  ///
+  /// The list is unmodifiable.
   @useResult
   List<Uri> get documentationLinks;
 
@@ -156,9 +158,10 @@ final class InternalDartKeyword implements DartKeyword {
     required this.reserveType,
     required this.introducedVersion,
     LanguageVersion? appliesFromVersion,
-    this.documentationLinks = const [],
+    List<Uri> documentationLinks = const [],
     this.removedOrReplacedVersion,
-  }) : appliesFromVersion = appliesFromVersion ?? introducedVersion;
+  }) : appliesFromVersion = appliesFromVersion ?? introducedVersion,
+       documentationLinks = List.unmodifiableOf(documentationLinks);
 
   /// Whether this entry applies to Dart code at [languageVersion].
   ///

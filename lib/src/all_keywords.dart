@@ -13,9 +13,11 @@ import 'keyword.dart';
 /// marking when they stopped applying.
 /// [DartKeywords.forVersion] selects the entries that
 /// apply to a specific language version.
+///
+/// The list is unmodifiable, as every [DartKeywords] reads from it.
 @internal
 @useResult
-final List<InternalDartKeyword> internalKeywords = [
+final List<InternalDartKeyword> internalKeywords = .unmodifiableOf([
   InternalDartKeyword(
     name: 'abstract',
     reserveType: DartKeywordReserveType.builtInIdentifier,
@@ -613,4 +615,4 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/yield'),
     ],
   ),
-];
+]);
