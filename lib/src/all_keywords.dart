@@ -257,7 +257,7 @@ final List<InternalDartKeyword> internalKeywords = [
     reserveType: DartKeywordReserveType.builtInIdentifier,
     introducedVersion: const .literal(1, 0),
     documentationLinks: [
-      Uri.https('dart.dev', 'keyword/function'),
+      Uri.https('dart.dev', 'keyword/Function'),
     ],
   ),
   InternalDartKeyword(
@@ -329,7 +329,7 @@ final List<InternalDartKeyword> internalKeywords = [
     reserveType: DartKeywordReserveType.builtInIdentifier,
     introducedVersion: const .literal(2, 12),
     documentationLinks: [
-      Uri.https('dart.dev', 'keyword/is'),
+      Uri.https('dart.dev', 'keyword/late'),
     ],
   ),
   InternalDartKeyword(
