@@ -11,7 +11,7 @@ env:
   PUB_ENVIRONMENT: bot.github
 
 jobs:
-  analyze-test:
+  analyze:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -21,8 +21,6 @@ jobs:
           - beta
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          submodules: true
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
           sdk: ${{ matrix.sdk }}
@@ -32,5 +30,50 @@ jobs:
         run: dart format --output=none --set-exit-if-changed .
       - name: Analyze code
         run: dart analyze --fatal-infos .
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+        sdk:
+          - stable
+        include:
+          # The minimum SDK version supported by the package.
+          - os: ubuntu-latest
+            sdk: 3.10.7
+          - os: ubuntu-latest
+            sdk: beta
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
+        with:
+          sdk: ${{ matrix.sdk }}
+      - name: Install dependencies
+        run: dart pub get
       - name: Run tests on VM
         run: dart test --reporter=github --test-randomize-ordering-seed=random
+
+  test-web:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk:
+          - stable
+          - beta
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
+        with:
+          sdk: ${{ matrix.sdk }}
+      - name: Install dependencies
+        run: dart pub get
+      - name: Run tests in Chrome with dart2js and dart2wasm
+        run: >-
+          dart test --platform=chrome --compiler=dart2js,dart2wasm
+          --reporter=github --test-randomize-ordering-seed=random
