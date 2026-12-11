@@ -33,6 +33,17 @@ void main() {
       );
     });
 
+    test('lookups match names exactly, as in Dart code', () {
+      final keywords = DartKeywords.forLatest();
+      expect(keywords.byName('Function')?.name, 'Function');
+      expect(keywords.supportsKeyword('class'), isTrue);
+
+      for (final name in const ['function', 'Class', 'CLASS', ' class']) {
+        expect(keywords.byName(name), isNull, reason: "'$name'");
+        expect(keywords.supportsKeyword(name), isFalse, reason: "'$name'");
+      }
+    });
+
     test('forLatest uses the upper bound of the supported range', () {
       const latest = DartKeywords.latestSupportedLanguageVersion;
       expect(DartKeywords.forLatest().languageVersion, latest);

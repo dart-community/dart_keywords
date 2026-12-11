@@ -2,6 +2,11 @@
 
 - The lists returned by `DartKeywords.allKeywords` and
   `DartKeyword.documentationLinks` are now unmodifiable.
+- `DartKeywords.byName` and `DartKeywords.supportsKeyword` now
+  match names exactly, as Dart does,
+  instead of ignoring case and surrounding whitespace.
+  For example, `byName('function')` now returns `null`
+  instead of the `Function` keyword.
 - Require Dart 3.13 or later.
 - Require version `^1.0.0` of `package:language_version`.
 - Require version `^1.17.0` of `package:meta`.

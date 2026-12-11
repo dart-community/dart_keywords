@@ -63,12 +63,7 @@ final class DartKeywords {
   /// The language version whose keywords this instance describes.
   final LanguageVersion languageVersion;
 
-  /// The keywords at [languageVersion], keyed by their normalized names.
-  ///
-  /// A name is normalized by
-  /// trimming its surrounding whitespace and converting it to lowercase,
-  /// so lookups in [byName] and [supportsKeyword] must
-  /// normalize names the same way.
+  /// The keywords at [languageVersion], keyed by their names.
   final Map<String, DartKeyword> _keywords;
 
   /// Creates a [DartKeywords] for [latestSupportedLanguageVersion].
@@ -103,8 +98,7 @@ final class DartKeywords {
     }
     final filteredKeywords = <String, DartKeyword>{
       for (final keyword in internalKeywords)
-        if (keyword.appliesTo(languageVersion))
-          keyword.name.trim().toLowerCase(): keyword,
+        if (keyword.appliesTo(languageVersion)) keyword.name: keyword,
     };
 
     return DartKeywords._(languageVersion, filteredKeywords);
@@ -113,7 +107,7 @@ final class DartKeywords {
   /// Creates an instance with the given [_keywords] at [languageVersion].
   ///
   /// The [_keywords] must already be filtered to [languageVersion] and
-  /// keyed by normalized name, as [DartKeywords.forVersion] does.
+  /// keyed by name, as [DartKeywords.forVersion] does.
   const DartKeywords._(this.languageVersion, this._keywords);
 
   /// All keywords at [languageVersion].
@@ -125,7 +119,9 @@ final class DartKeywords {
   /// Returns the keyword named [name] at [languageVersion],
   /// or `null` if [name] isn't a keyword at that version.
   ///
-  /// The lookup ignores surrounding whitespace and case in [name].
+  /// As in Dart code, [name] must match the keyword exactly,
+  /// including its case and without surrounding whitespace.
+  /// For example, `Function` is a keyword, but `function` isn't.
   /// To only check whether [name] is a keyword, use [supportsKeyword].
   ///
   /// ```dart
@@ -135,18 +131,11 @@ final class DartKeywords {
   /// }
   /// ```
   @useResult
-  DartKeyword? byName(String name) {
-    final normalizedName = name.trim().toLowerCase();
-    return _keywords[normalizedName];
-  }
+  DartKeyword? byName(String name) => _keywords[name];
 
   /// Returns whether [name] is a keyword at [languageVersion].
   ///
-  /// Like [byName], the lookup ignores
-  /// surrounding whitespace and case in [name].
+  /// Like [byName], [name] must match the keyword exactly.
   @useResult
-  bool supportsKeyword(String name) {
-    final normalizedName = name.trim().toLowerCase();
-    return _keywords.containsKey(normalizedName);
-  }
+  bool supportsKeyword(String name) => _keywords.containsKey(name);
 }
