@@ -87,6 +87,71 @@ void main() {
       );
     });
 
+    test('keywords reserved ahead of or with their features', () {
+      for (final (:name, :before, :introduced, :reserveType) in const [
+        (
+          name: 'enum',
+          before: null,
+          introduced: LanguageVersion.literal(1, 0),
+          reserveType: DartKeywordReserveType.reserved,
+        ),
+        (
+          name: 'deferred',
+          before: LanguageVersion.literal(1, 2),
+          introduced: LanguageVersion.literal(1, 3),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'interface',
+          before: LanguageVersion.literal(1, 24),
+          introduced: LanguageVersion.literal(2, 0),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'mixin',
+          before: LanguageVersion.literal(1, 24),
+          introduced: LanguageVersion.literal(2, 0),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'extension',
+          before: LanguageVersion.literal(2, 5),
+          introduced: LanguageVersion.literal(2, 6),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+      ]) {
+        if (before != null) {
+          expect(
+            DartKeywords.forVersion(before).supportsKeyword(name),
+            isFalse,
+            reason: '$name in Dart $before',
+          );
+        }
+        final keyword = DartKeywords.forVersion(introduced).byName(name);
+        expect(keyword?.introducedVersion, introduced, reason: name);
+        expect(keyword?.reserveType, reserveType, reason: name);
+      }
+    });
+
+    test('Function became a built-in identifier in 2.0', () {
+      DartKeyword? functionAt(LanguageVersion version) =>
+          DartKeywords.forVersion(version).byName('Function');
+
+      expect(functionAt(const .literal(1, 23)), isNull);
+      expect(
+        functionAt(const .literal(1, 24))?.reserveType,
+        DartKeywordReserveType.never,
+      );
+      expect(
+        functionAt(const .literal(2, 0))?.reserveType,
+        DartKeywordReserveType.builtInIdentifier,
+      );
+      expect(
+        functionAt(const .literal(2, 0))?.introducedVersion,
+        const LanguageVersion.literal(1, 24),
+      );
+    });
+
     test('on was contextual before extensions', () {
       for (final version in const <LanguageVersion>[
         .literal(1, 0),

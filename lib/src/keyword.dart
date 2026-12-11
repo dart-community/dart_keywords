@@ -43,6 +43,11 @@ abstract final class DartKeyword {
 
   /// The Dart [language version][] that introduced this keyword.
   ///
+  /// This can be earlier than the language feature that uses the keyword,
+  /// as some keywords were reserved in advance.
+  /// For example, `mixin` was introduced in Dart 2.0,
+  /// ahead of mixin declarations in Dart 2.1.
+  ///
   /// [language version]: https://dart.dev/to/language-version
   @useResult
   LanguageVersion get introducedVersion;
@@ -51,8 +56,12 @@ abstract final class DartKeyword {
 /// Where a [DartKeyword] can be used as an identifier,
 /// such as the name of a variable, type, or import prefix.
 ///
-/// A keyword's category reflects what Dart implementations accept,
-/// which can change between language versions.
+/// A keyword's category reflects the strictest restriction that
+/// the Dart language specification or any Dart implementation
+/// placed on it in a language version,
+/// not counting features that required an experiment flag.
+///
+/// A keyword's category can change between language versions.
 /// For example, `async` was [contextual] until Dart 2.4,
 /// when it became [never].
 ///

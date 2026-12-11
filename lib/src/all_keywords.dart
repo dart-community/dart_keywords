@@ -138,10 +138,13 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/default'),
     ],
   ),
+  // The spec made `deferred` a built-in identifier in Dart 1.3,
+  // and the analyzer enforced it from Dart 1.4,
+  // ahead of deferred loading in Dart 1.6.
   InternalDartKeyword(
     name: 'deferred',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const .literal(1, 6),
+    introducedVersion: const .literal(1, 3),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/deferred'),
     ],
@@ -170,10 +173,14 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/else'),
     ],
   ),
+  // The spec and the analyzer reserved `enum` from Dart 1.0,
+  // ahead of enums in Dart 1.9.
+  // The VM reserved it from Dart 1.8 and dart2js from Dart 1.9
+  // (https://github.com/dart-lang/sdk/issues/22478).
   InternalDartKeyword(
     name: 'enum',
     reserveType: DartKeywordReserveType.reserved,
-    introducedVersion: const .literal(1, 9),
+    introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/enum'),
     ],
@@ -194,10 +201,12 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/extends'),
     ],
   ),
+  // Extension methods were enabled by default in Dart 2.6 as a preview,
+  // before becoming officially supported in Dart 2.7.
   InternalDartKeyword(
     name: 'extension',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const .literal(2, 7),
+    introducedVersion: const .literal(2, 6),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/extension'),
       Uri.https('dart.dev', 'language/extension-types'),
@@ -252,10 +261,24 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/for'),
     ],
   ),
+  // `Function` became a keyword with the function type syntax in Dart 1.24,
+  // and the spec made it a built-in identifier in Dart 2.0.
+  // Implementations didn't fully enforce that until Dart 2.18
+  // (https://github.com/dart-lang/sdk/issues/45703).
+  InternalDartKeyword(
+    name: 'Function',
+    reserveType: DartKeywordReserveType.never,
+    introducedVersion: const .literal(1, 24),
+    removedOrReplacedVersion: const .literal(2, 0),
+    documentationLinks: [
+      Uri.https('dart.dev', 'keyword/Function'),
+    ],
+  ),
   InternalDartKeyword(
     name: 'Function',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const .literal(1, 0),
+    introducedVersion: const .literal(1, 24),
+    appliesFromVersion: const .literal(2, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/Function'),
     ],
@@ -308,10 +331,12 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/in'),
     ],
   ),
+  // Reserved as a built-in identifier in Dart 2.0,
+  // ahead of interface classes in Dart 3.0.
   InternalDartKeyword(
     name: 'interface',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const .literal(1, 0),
+    introducedVersion: const .literal(2, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/interface'),
     ],
@@ -340,10 +365,12 @@ final List<InternalDartKeyword> internalKeywords = [
       Uri.https('dart.dev', 'keyword/library'),
     ],
   ),
+  // Reserved as a built-in identifier in Dart 2.0,
+  // ahead of mixin declarations in Dart 2.1.
   InternalDartKeyword(
     name: 'mixin',
     reserveType: DartKeywordReserveType.builtInIdentifier,
-    introducedVersion: const .literal(2, 1),
+    introducedVersion: const .literal(2, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/mixin'),
     ],
@@ -383,7 +410,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   // Implementations don't accept `on` as an identifier that starts
   // a statement directly after a `catch` or `on` clause.
-  // Since Dart 2.7, they also don't accept it as the name of an extension,
+  // Since Dart 2.6, they also don't accept it as the name of an extension,
   // though the grammar allows it
   // (https://github.com/dart-lang/sdk/issues/51755).
   InternalDartKeyword(
