@@ -44,6 +44,16 @@ final List<InternalDartKeyword> internalKeywords = [
     name: 'async',
     reserveType: DartKeywordReserveType.contextual,
     introducedVersion: const .literal(1, 9),
+    removedOrReplacedVersion: const .literal(2, 4),
+    documentationLinks: [
+      Uri.https('dart.dev', 'keyword/async'),
+    ],
+  ),
+  InternalDartKeyword(
+    name: 'async',
+    reserveType: DartKeywordReserveType.never,
+    introducedVersion: const .literal(1, 9),
+    appliesFromVersion: const .literal(2, 4),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/async'),
     ],
@@ -58,7 +68,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'base',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(3, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/base'),
@@ -260,7 +270,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'hide',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/hide'),
@@ -340,7 +350,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'native',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(1, 0),
     removedOrReplacedVersion: const .literal(2, 15),
     documentationLinks: [
@@ -365,12 +375,17 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'of',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/of'),
     ],
   ),
+  // Implementations don't accept `on` as an identifier that starts
+  // a statement directly after a `catch` or `on` clause.
+  // Since Dart 2.7, they also don't accept it as the name of an extension,
+  // though the grammar allows it
+  // (https://github.com/dart-lang/sdk/issues/51755).
   InternalDartKeyword(
     name: 'on',
     reserveType: DartKeywordReserveType.contextual,
@@ -421,7 +436,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'sealed',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(3, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/sealed'),
@@ -437,7 +452,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'show',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/show'),
@@ -469,7 +484,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'sync',
-    reserveType: DartKeywordReserveType.contextual,
+    reserveType: DartKeywordReserveType.never,
     introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/sync'),
@@ -509,7 +524,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'type',
-    reserveType: DartKeywordReserveType.builtInIdentifier,
+    reserveType: DartKeywordReserveType.contextual,
     introducedVersion: const .literal(3, 3),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/type'),

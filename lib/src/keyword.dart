@@ -6,9 +6,9 @@ import 'package:meta/meta.dart';
 
 /// A keyword of the Dart language.
 ///
-/// Some keywords are reserved words that can never be used as identifiers,
-/// while others only have special meaning in certain contexts.
-/// The [reserveType] describes which restrictions apply.
+/// Not every keyword is reserved.
+/// Many can still be used as identifiers in some or all places,
+/// as described by their [reserveType].
 ///
 /// To get a keyword, look it up by name with [DartKeywords.byName],
 /// or list every keyword with [DartKeywords.allKeywords].
@@ -18,11 +18,16 @@ abstract final class DartKeyword {
   @useResult
   String get name;
 
-  /// Whether and where this keyword can be used as an identifier.
+  /// Where, if anywhere, this keyword can be used as an identifier.
   ///
   /// For example, `class` is [DartKeywordReserveType.reserved],
   /// so it can't be used as an identifier anywhere,
-  /// while `async` is [DartKeywordReserveType.contextual].
+  /// while `show` is [DartKeywordReserveType.never],
+  /// so it can be used as one anywhere.
+  ///
+  /// A keyword's reserve type can change between language versions,
+  /// so this reflects the [DartKeywords.languageVersion] of
+  /// the [DartKeywords] that provided this keyword.
   @useResult
   DartKeywordReserveType get reserveType;
 
@@ -43,26 +48,39 @@ abstract final class DartKeyword {
   LanguageVersion get introducedVersion;
 }
 
-/// The ways a [DartKeyword] can restrict its use as an identifier.
+/// Where a [DartKeyword] can be used as an identifier,
+/// such as the name of a variable, type, or import prefix.
 ///
-/// To learn more, check out the [keywords documentation][] on dart.dev.
+/// A keyword's category reflects what Dart implementations accept,
+/// which can change between language versions.
+/// For example, `async` was [contextual] until Dart 2.4,
+/// when it became [never].
 ///
-/// [keywords documentation]: https://dart.dev/language/keywords
+/// To learn more about Dart's keywords,
+/// check out the [keywords table][] on dart.dev.
+///
+/// [keywords table]: https://dart.dev/language/keywords
 enum DartKeywordReserveType {
-  /// A built-in identifier, which can be used as an identifier except as
-  /// the name of a type, type parameter, extension, or import prefix.
+  /// A built-in identifier, which can be used as most identifiers,
+  /// but not as the name of a type, type parameter, or extension,
+  /// or as an import prefix.
   ///
-  /// Examples include `abstract`, `extension`, and `required`.
+  /// For example, `required` can name a variable but not a class.
+  /// Other examples include `abstract` and `extension`.
   builtInIdentifier,
 
-  /// A contextual keyword,
-  /// which only has special meaning in specific contexts and
-  /// can otherwise be used as an identifier.
+  /// A keyword that can't be used as an identifier in
+  /// the contexts where it has special meaning,
+  /// but can be used as one everywhere else.
   ///
-  /// Examples include `async`, `show`, and `sealed`.
-  /// Some, such as `await` and `yield`, can't be used as identifiers in
-  /// the contexts where they have meaning,
-  /// such as inside a function marked `async`, `async*`, or `sync*`.
+  /// For example:
+  ///
+  /// - `await` and `yield` can't be used as identifiers in
+  ///   a function body marked `async`, `async*`, or `sync*`.
+  /// - `when` can't be used as an identifier in a pattern.
+  /// - `on` can't be used as the name of an extension or
+  ///   to start a statement directly after a `catch` or `on` clause.
+  /// - `type` can't be used as the name of an extension.
   contextual,
 
   /// A reserved word, which can't be used as an identifier anywhere.
@@ -72,6 +90,10 @@ enum DartKeywordReserveType {
 
   /// A keyword that is never reserved,
   /// so it can be used as an identifier anywhere.
+  ///
+  /// Such a keyword only has special meaning in specific positions,
+  /// such as `show` in an import directive.
+  /// Other examples include `async`, `hide`, and `sealed`.
   never,
 }
 
@@ -80,7 +102,8 @@ enum DartKeywordReserveType {
 /// Each instance is an entry in the keyword data that
 /// [DartKeywords.forVersion] filters by language version.
 /// Unlike the public interface, an entry also records
-/// when it stopped applying, with [removedOrReplacedVersion].
+/// the language versions it applies to,
+/// from [appliesFromVersion] until [removedOrReplacedVersion].
 @internal
 final class InternalDartKeyword implements DartKeyword {
   @override
@@ -92,34 +115,45 @@ final class InternalDartKeyword implements DartKeyword {
   @override
   final LanguageVersion introducedVersion;
 
+  /// The language version from which this entry applies.
+  ///
+  /// This is [introducedVersion], unless this entry replaced
+  /// an earlier entry for the same keyword,
+  /// in which case it's that entry's [removedOrReplacedVersion].
+  @useResult
+  final LanguageVersion appliesFromVersion;
+
   /// The language version in which this entry stopped applying,
   /// or `null` if it still applies.
   ///
   /// When non-null, this entry describes its keyword from
-  /// [introducedVersion] up to, but not including, this version.
+  /// [appliesFromVersion] up to, but not including, this version.
   /// From this version on, either the keyword was removed from the language,
   /// as `native` was in Dart 2.15,
-  /// or a separate entry describes it with a different [reserveType].
+  /// or another entry describes it with a different [reserveType],
+  /// as `async` has since Dart 2.4.
   @useResult
   final LanguageVersion? removedOrReplacedVersion;
 
   /// Creates an entry for the keyword [name] that applies from
-  /// [introducedVersion] until [removedOrReplacedVersion], if specified.
+  /// [appliesFromVersion], or [introducedVersion] if not specified,
+  /// until [removedOrReplacedVersion], if specified.
   InternalDartKeyword({
     required this.name,
     required this.reserveType,
     required this.introducedVersion,
+    LanguageVersion? appliesFromVersion,
     this.documentationLinks = const [],
     this.removedOrReplacedVersion,
-  });
+  }) : appliesFromVersion = appliesFromVersion ?? introducedVersion;
 
   /// Whether this entry applies to Dart code at [languageVersion].
   ///
-  /// An entry applies from [introducedVersion] up to,
+  /// An entry applies from [appliesFromVersion] up to,
   /// but not including, [removedOrReplacedVersion], if specified.
   @useResult
   bool appliesTo(LanguageVersion languageVersion) =>
-      introducedVersion <= languageVersion &&
+      appliesFromVersion <= languageVersion &&
       switch (removedOrReplacedVersion) {
         null => true,
         final removedVersion => languageVersion < removedVersion,

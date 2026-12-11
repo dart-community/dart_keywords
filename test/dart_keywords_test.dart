@@ -1,4 +1,6 @@
 import 'package:dart_keywords/dart_keywords.dart';
+import 'package:dart_keywords/src/all_keywords.dart';
+import 'package:dart_keywords/src/keyword.dart';
 import 'package:language_version/language_version.dart';
 import 'package:test/test.dart';
 
@@ -60,11 +62,105 @@ void main() {
       expect(supportsNative(const .literal(3, 14)), isFalse);
     });
 
-    test('native was a contextual keyword', () {
+    test('native was never reserved', () {
       final native = DartKeywords.forVersion(
         const .literal(2, 14),
       ).byName('native');
-      expect(native?.reserveType, DartKeywordReserveType.contextual);
+      expect(native?.reserveType, DartKeywordReserveType.never);
+    });
+
+    test('async became unrestricted in 2.4', () {
+      DartKeyword? asyncAt(LanguageVersion version) =>
+          DartKeywords.forVersion(version).byName('async');
+
+      expect(
+        asyncAt(const .literal(2, 3))?.reserveType,
+        DartKeywordReserveType.contextual,
+      );
+      expect(
+        asyncAt(const .literal(2, 4))?.reserveType,
+        DartKeywordReserveType.never,
+      );
+      expect(
+        asyncAt(const .literal(2, 4))?.introducedVersion,
+        const LanguageVersion.literal(1, 9),
+      );
+    });
+
+    test('on was contextual before extensions', () {
+      for (final version in const <LanguageVersion>[
+        .literal(1, 0),
+        .literal(2, 6),
+      ]) {
+        expect(
+          DartKeywords.forVersion(version).byName('on')?.reserveType,
+          DartKeywordReserveType.contextual,
+          reason: 'Dart $version',
+        );
+      }
+    });
+
+    test('contextual and unrestricted keywords in the latest version', () {
+      Set<String> namesWith(DartKeywordReserveType reserveType) => {
+        for (final keyword in DartKeywords.forLatest().allKeywords)
+          if (keyword.reserveType == reserveType) keyword.name,
+      };
+
+      expect(namesWith(DartKeywordReserveType.contextual), {
+        'await',
+        'on',
+        'type',
+        'when',
+        'yield',
+      });
+      expect(namesWith(DartKeywordReserveType.never), {
+        'async',
+        'base',
+        'hide',
+        'of',
+        'sealed',
+        'show',
+        'sync',
+      });
+    });
+  });
+
+  group('Keyword data', () {
+    test('entries have valid, non-overlapping version ranges', () {
+      bool endsBy(InternalDartKeyword entry, LanguageVersion version) =>
+          switch (entry.removedOrReplacedVersion) {
+            null => false,
+            final end => end <= version,
+          };
+
+      final entriesByName = <String, List<InternalDartKeyword>>{};
+      for (final entry in internalKeywords) {
+        expect(
+          entry.introducedVersion <= entry.appliesFromVersion,
+          isTrue,
+          reason: entry.name,
+        );
+        expect(
+          endsBy(entry, entry.appliesFromVersion),
+          isFalse,
+          reason: entry.name,
+        );
+        (entriesByName[entry.name] ??= []).add(entry);
+      }
+
+      for (final MapEntry(key: name, value: entries) in entriesByName.entries) {
+        for (final a in entries) {
+          for (final b in entries) {
+            if (identical(a, b)) continue;
+            expect(
+              endsBy(a, b.appliesFromVersion) ||
+                  endsBy(b, a.appliesFromVersion),
+              isTrue,
+              reason: name,
+            );
+          }
+        }
+      }
     });
   });
 }

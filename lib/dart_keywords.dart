@@ -13,8 +13,8 @@
 ///
 /// void main() {
 ///   final keywords = DartKeywords.forLatest();
-///   final sealedKeyword = keywords.byName('sealed');
-///   print(sealedKeyword?.reserveType); // DartKeywordReserveType.contextual
+///   final awaitKeyword = keywords.byName('await');
+///   print(awaitKeyword?.reserveType); // DartKeywordReserveType.contextual
 /// }
 /// ```
 ///
