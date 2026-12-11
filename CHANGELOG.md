@@ -1,31 +1,46 @@
 ## 0.1.1-wip
 
-- Require Dart 3.10 or later.
-- Support keyword lookups through Dart language version 3.14.
-- Require version `^0.1.2` of `package:language_version`.
-- Fix `DartKeywords.forVersion` omitting keywords that were later removed,
-  such as `native`, from the language versions before their removal.
-- Correct the language versions that introduced several keywords:
-  - `enum` in Dart 1.0 instead of Dart 1.9.
-  - `deferred` in Dart 1.3 instead of Dart 1.6.
-  - `yield` in Dart 1.9 instead of Dart 1.0,
-    alongside `async`, `await`, and `sync`.
-  - `Function` in Dart 1.24 instead of Dart 1.0.
-  - `interface` and `mixin` in Dart 2.0
-    instead of Dart 1.0 and Dart 2.1, respectively.
-  - `extension` in Dart 2.6 instead of Dart 2.7.
-- Correct the reserve types of several keywords to reflect
-  the strictest restriction that the language specification or
-  any Dart implementation placed on them:
-  - `async` (since Dart 2.4), `base`, `hide`, `native`, `of`,
-    `sealed`, `show`, and `sync` are now `DartKeywordReserveType.never`,
+- Support Dart language versions 3.11 through 3.14,
+  which have the same keywords as Dart 3.10.
+  `DartKeywords.latestSupportedLanguageVersion` is now 3.14.
+- Correct the `DartKeywordReserveType` of several keywords that
+  were reported as more restricted than they are,
+  including two whose reserve type now depends on the language version:
+  - `base`, `hide`, `of`, `sealed`, `show`, and `sync` are
+    `never` instead of `contextual`,
     as they can be used as identifiers anywhere.
-  - `type` is now `DartKeywordReserveType.contextual` instead of
-    `DartKeywordReserveType.builtInIdentifier`,
-    as only the name of an extension can't be `type`.
-  - `Function` is `DartKeywordReserveType.never` in Dart 1.24,
-    before the spec made it a built-in identifier in Dart 2.0.
-- Improve and correct various API docs.
+  - `type` is `contextual` instead of `builtInIdentifier`,
+    as it can be used as any identifier except the name of an extension.
+  - `async` is `never` instead of `contextual` from Dart 2.4,
+    when it became usable as an identifier anywhere.
+  - `Function` is `never` instead of `builtInIdentifier` in Dart 1.24,
+    as it didn't become a built-in identifier until Dart 2.0.
+- Correct the `introducedVersion` of several keywords,
+  which also changes the language versions that include them:
+  - `enum` in Dart 1.0 instead of 1.9,
+    as it was reserved ahead of enums.
+  - `deferred` in Dart 1.3 instead of 1.6,
+    as it was reserved ahead of deferred loading.
+  - `yield` in Dart 1.9 instead of 1.0,
+    alongside `async`, `await`, and `sync`.
+  - `Function` in Dart 1.24 instead of 1.0,
+    alongside the function type syntax.
+  - `interface` in Dart 2.0 instead of 1.0,
+    as Dart 2.0 reserved it ahead of interface classes in Dart 3.0.
+  - `mixin` in Dart 2.0 instead of 2.1,
+    as it was reserved ahead of mixin declarations.
+  - `extension` in Dart 2.6 instead of 2.7,
+    as Dart 2.6 enabled extension methods by default as a preview.
+- Fix `native` missing from every language version.
+  It's now a keyword, with a reserve type of `never`,
+  in language versions before Dart 2.15, which removed it.
+- Fix the documentation link of `late`, which led to the docs for `is`,
+  and update the links of `final` and `Function`.
+- Expand and correct the API docs, including
+  how the package describes language versions before Dart 2.8,
+  which introduced language versioning.
+- Require Dart 3.10 or later.
+- Require version `^0.1.2` of `package:language_version`.
 
 ## 0.1.0
 
