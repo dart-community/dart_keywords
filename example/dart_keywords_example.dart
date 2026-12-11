@@ -2,12 +2,8 @@ import 'package:dart_keywords/dart_keywords.dart';
 import 'package:language_version/language_version.dart';
 
 void main() {
-  final keywordsBeforeDart3 = DartKeywords.forVersion(
-    const LanguageVersion(2, 19),
-  );
-  final keywordsInDart3 = DartKeywords.forVersion(
-    const LanguageVersion(3, 0),
-  );
+  final keywordsBeforeDart3 = DartKeywords.forVersion(LanguageVersion(2, 19));
+  final keywordsInDart3 = DartKeywords.forVersion(LanguageVersion(3, 0));
 
   // Since 'sealed' is a valid keyword in Dart language version 3.0,
   // this call will print a message indicating that the keyword is supported.

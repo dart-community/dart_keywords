@@ -1,6 +1,8 @@
 ## 0.2.0-wip
 
 - Require Dart 3.13 or later.
+- Require version `^1.0.0` of `package:language_version`.
+- Require version `^1.17.0` of `package:meta`.
 
 ## 0.1.1
 

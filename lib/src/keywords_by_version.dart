@@ -14,9 +14,7 @@ import 'keyword.dart';
 /// or list every keyword with [allKeywords].
 ///
 /// ```dart
-/// final keywords = DartKeywords.forVersion(
-///   const LanguageVersion.literal(3, 0),
-/// );
+/// final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 ///
 /// if (keywords.supportsKeyword('sealed')) {
 ///   print('`sealed` is a keyword in Dart 3.0.');
