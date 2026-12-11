@@ -1,5 +1,7 @@
 ## 0.2.0-wip
 
+- Require Dart 3.13 or later.
+
 ## 0.1.1
 
 - Support Dart language versions 3.11 through 3.14,
