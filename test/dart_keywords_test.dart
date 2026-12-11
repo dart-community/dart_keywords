@@ -31,5 +31,30 @@ void main() {
         throwsArgumentError,
       );
     });
+
+    test('keywords are only supported once introduced', () {
+      bool supportsSealed(LanguageVersion version) =>
+          DartKeywords.forVersion(version).supportsKeyword('sealed');
+
+      expect(supportsSealed(const .literal(2, 19)), isFalse);
+      expect(supportsSealed(const .literal(3, 0)), isTrue);
+    });
+
+    test('removed keywords are only supported before their removal', () {
+      bool supportsNative(LanguageVersion version) =>
+          DartKeywords.forVersion(version).supportsKeyword('native');
+
+      expect(supportsNative(const .literal(1, 0)), isTrue);
+      expect(supportsNative(const .literal(2, 14)), isTrue);
+      expect(supportsNative(const .literal(2, 15)), isFalse);
+      expect(supportsNative(const .literal(3, 14)), isFalse);
+    });
+
+    test('native was a contextual keyword', () {
+      final native = DartKeywords.forVersion(
+        const .literal(2, 14),
+      ).byName('native');
+      expect(native?.reserveType, DartKeywordReserveType.contextual);
+    });
   });
 }

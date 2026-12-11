@@ -113,6 +113,18 @@ final class InternalDartKeyword implements DartKeyword {
     this.removedOrReplacedVersion,
   });
 
+  /// Whether this entry applies to Dart code at [languageVersion].
+  ///
+  /// An entry applies from [introducedVersion] up to,
+  /// but not including, [removedOrReplacedVersion], if specified.
+  @useResult
+  bool appliesTo(LanguageVersion languageVersion) =>
+      introducedVersion <= languageVersion &&
+      switch (removedOrReplacedVersion) {
+        null => true,
+        final removedVersion => languageVersion < removedVersion,
+      };
+
   @override
   String toString() =>
       'Keyword('

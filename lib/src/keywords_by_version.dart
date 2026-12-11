@@ -80,8 +80,7 @@ final class DartKeywords {
     }
     final filteredKeywords = <String, DartKeyword>{
       for (final keyword in internalKeywords)
-        if (keyword.introducedVersion <= languageVersion &&
-            keyword.removedOrReplacedVersion == null)
+        if (keyword.appliesTo(languageVersion))
           keyword.name.trim().toLowerCase(): keyword,
     };
 

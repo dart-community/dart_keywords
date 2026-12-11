@@ -340,7 +340,7 @@ final List<InternalDartKeyword> internalKeywords = [
   ),
   InternalDartKeyword(
     name: 'native',
-    reserveType: DartKeywordReserveType.reserved,
+    reserveType: DartKeywordReserveType.contextual,
     introducedVersion: const .literal(1, 0),
     removedOrReplacedVersion: const .literal(2, 15),
     documentationLinks: [
