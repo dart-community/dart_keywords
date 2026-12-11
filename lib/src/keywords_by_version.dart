@@ -26,7 +26,7 @@ final class DartKeywords {
   /// The latest Dart language version supported by [DartKeywords.forVersion].
   static const LanguageVersion latestSupportedLanguageVersion = LanguageVersion(
     3,
-    10,
+    14,
   );
 
   /// The earliest Dart language version supported by [DartKeywords.forVersion].

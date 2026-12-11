@@ -215,7 +215,7 @@ final List<InternalDartKeyword> internalKeywords = [
     introducedVersion: const LanguageVersion(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/final'),
-      Uri.https('dart.dev', 'language/class-modifiers#final'),
+      Uri.https('dart.dev', 'keyword/final-class'),
     ],
   ),
   InternalDartKeyword(
