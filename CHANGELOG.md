@@ -5,6 +5,8 @@
 - Require version `^0.1.2` of `package:language_version`.
 - Fix `DartKeywords.forVersion` omitting keywords that were later removed,
   such as `native`, from the language versions before their removal.
+- Correct the `yield` keyword to be introduced in Dart 1.9,
+  alongside `async`, `await`, and `sync`, instead of Dart 1.0.
 - Improve and correct various API docs.
 
 ## 0.1.0

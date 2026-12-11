@@ -40,6 +40,16 @@ void main() {
       expect(supportsSealed(const .literal(3, 0)), isTrue);
     });
 
+    test('asynchrony and generator keywords were introduced in 1.9', () {
+      final dart18 = DartKeywords.forVersion(const .literal(1, 8));
+      final dart19 = DartKeywords.forVersion(const .literal(1, 9));
+
+      for (final name in const ['async', 'await', 'sync', 'yield']) {
+        expect(dart18.supportsKeyword(name), isFalse, reason: name);
+        expect(dart19.supportsKeyword(name), isTrue, reason: name);
+      }
+    });
+
     test('removed keywords are only supported before their removal', () {
       bool supportsNative(LanguageVersion version) =>
           DartKeywords.forVersion(version).supportsKeyword('native');

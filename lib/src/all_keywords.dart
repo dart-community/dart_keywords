@@ -566,7 +566,7 @@ final List<InternalDartKeyword> internalKeywords = [
   InternalDartKeyword(
     name: 'yield',
     reserveType: DartKeywordReserveType.contextual,
-    introducedVersion: const .literal(1, 0),
+    introducedVersion: const .literal(1, 9),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/yield'),
     ],
