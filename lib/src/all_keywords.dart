@@ -1,9 +1,18 @@
+/// @docImport 'keywords_by_version.dart';
+library;
+
 import 'package:meta/meta.dart';
 
 import 'keyword.dart';
 
-/// A comprehensive list of all Dart language keywords since Dart 1.0,
-/// represented by [DartKeyword] instances with version details.
+/// The keyword entries for every language version this package supports.
+///
+/// Entries for keywords that were removed or
+/// whose reserve type changed stay in this list,
+/// with [InternalDartKeyword.removedOrReplacedVersion]
+/// marking when they stopped applying.
+/// [DartKeywords.forVersion] selects the entries that
+/// apply to a specific language version.
 @internal
 @useResult
 final List<InternalDartKeyword> internalKeywords = [

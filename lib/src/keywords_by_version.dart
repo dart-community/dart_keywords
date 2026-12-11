@@ -4,71 +4,65 @@ import 'package:meta/meta.dart';
 import 'all_keywords.dart';
 import 'keyword.dart';
 
-/// Provides access to details about Dart keywords supported at
-/// a specific Dart [language version][].
+/// The keywords of the Dart language at a specific [language version][].
 ///
-/// To create an instance for a specific language version,
-/// use [DartKeywords.forVersion].
-/// To create an instance for the latest language version supported
-/// by this package, use [DartKeywords.forLatest].
-///
-/// Example usage:
+/// To get the keywords at a language version,
+/// use [DartKeywords.forVersion],
+/// or [DartKeywords.forLatest] for
+/// the latest language version this package supports.
+/// Then look up a keyword with [byName] or [supportsKeyword],
+/// or list every keyword with [allKeywords].
 ///
 /// ```dart
-/// final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
-/// if (keywords.hasKeyword('sealed')) {
-///   print('`sealed` is a supported keyword in Dart 3.0.');
+/// final keywords = DartKeywords.forVersion(
+///   const LanguageVersion.literal(3, 0),
+/// );
+///
+/// if (keywords.supportsKeyword('sealed')) {
+///   print('`sealed` is a keyword in Dart 3.0.');
 /// }
 /// ```
 ///
 /// [language version]: https://dart.dev/to/language-version
 final class DartKeywords {
-  /// The latest Dart language version supported by [DartKeywords.forVersion].
+  /// The latest language version that [DartKeywords.forVersion] supports,
+  /// and the one that [DartKeywords.forLatest] uses.
+  ///
+  /// Newer releases of this package might increase this version.
   static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
 
-  /// The earliest Dart language version supported by [DartKeywords.forVersion].
+  /// The earliest language version that [DartKeywords.forVersion] supports.
   static const LanguageVersion earliestSupportedLanguageVersion = .literal(
     1,
     0,
   );
 
-  /// The Dart language version for which this instance
-  /// provides information about keywords for.
+  /// The language version whose keywords this instance describes.
   final LanguageVersion languageVersion;
 
-  /// Map of normalized keyword names to a corresponding [DartKeyword] instance.
+  /// The keywords at [languageVersion], keyed by their normalized names.
   ///
-  /// Keywords are normalized by trimming surrounding whitespace and
-  /// converting them to lowercase.
+  /// A name is normalized by
+  /// trimming its surrounding whitespace and converting it to lowercase,
+  /// so lookups in [byName] and [supportsKeyword] must
+  /// normalize names the same way.
   final Map<String, DartKeyword> _keywords;
 
-  /// Creates a [DartKeywords] instance for
-  /// the latest supported Dart language version,
-  /// as indicated by [latestSupportedLanguageVersion].
+  /// Creates a [DartKeywords] for [latestSupportedLanguageVersion].
   ///
-  /// For more details on the construction of [DartKeywords],
-  /// reference the [DartKeywords.forVersion] constructor.
+  /// To keep the same keywords after upgrading this package,
+  /// use [DartKeywords.forVersion] with a specific version instead.
   factory DartKeywords.forLatest() =>
       DartKeywords.forVersion(latestSupportedLanguageVersion);
 
-  /// Creates a [DartKeywords] instance for
-  /// the specified Dart [languageVersion].
+  /// Creates a [DartKeywords] for the specified [languageVersion].
   ///
-  /// The created [DartKeywords] instance provides details
-  /// for the keywords supported by the specified [languageVersion]
-  /// and according to there status as of that version.
+  /// The result includes only the keywords available at [languageVersion],
+  /// each described as of that version.
   ///
-  /// Throws an [ArgumentError] if [languageVersion] is outside the
-  /// supported range of language versions, as delimited by
-  /// [earliestSupportedLanguageVersion] and [latestSupportedLanguageVersion].
-  ///
-  /// For example, if you wanted to learn about the keywords
-  /// specifically supported by Dart in language version 3.0:
-  ///
-  /// ```dart
-  ///
-  /// final dart3Keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
-  /// ```
+  /// Throws an [ArgumentError] if [languageVersion] is
+  /// earlier than [earliestSupportedLanguageVersion] or
+  /// later than [latestSupportedLanguageVersion].
   factory DartKeywords.forVersion(LanguageVersion languageVersion) {
     if (languageVersion < earliestSupportedLanguageVersion) {
       throw ArgumentError.value(
@@ -94,32 +88,28 @@ final class DartKeywords {
     return DartKeywords._(languageVersion, filteredKeywords);
   }
 
-  /// Creates a [DartKeywords] instance that provides information
-  /// about the specified [_keywords] for the given [languageVersion].
+  /// Creates an instance with the given [_keywords] at [languageVersion].
+  ///
+  /// The [_keywords] must already be filtered to [languageVersion] and
+  /// keyed by normalized name, as [DartKeywords.forVersion] does.
   const DartKeywords._(this.languageVersion, this._keywords);
 
-  /// An unmodifiable list of all keywords currently supported
-  /// by Dart code with this [languageVersion].
+  /// All keywords at [languageVersion].
+  ///
+  /// The returned list should not be modified.
   @useResult
   List<DartKeyword> get allKeywords => _keywords.values.toList(growable: false);
 
-  /// Returns the [DartKeyword] with the given [name]
-  /// supported by Dart code with this [languageVersion],
-  /// or `null` if not found.
+  /// Returns the keyword named [name] at [languageVersion],
+  /// or `null` if [name] isn't a keyword at that version.
   ///
-  /// The [name] is normalized by trimming surrounding whitespace
-  /// and converting to lowercase before lookup.
-  ///
-  /// If you only want to see if a keyword exists or is supported
-  /// in the [languageVersion] tracked by this instance,
-  /// you can use [supportsKeyword] instead.
-  ///
-  /// Example usge:
+  /// The lookup ignores surrounding whitespace and case in [name].
+  /// To only check whether [name] is a keyword, use [supportsKeyword].
   ///
   /// ```dart
   /// final classKeyword = keywords.byName('class');
   /// if (classKeyword != null) {
-  ///   print('`class` was introduced in ${classKeyword.introducedVersion}');
+  ///   print('`class` was introduced in ${classKeyword.introducedVersion}.');
   /// }
   /// ```
   @useResult
@@ -128,19 +118,10 @@ final class DartKeywords {
     return _keywords[normalizedName];
   }
 
-  /// Returns whether a keyword with the given [name] exists
-  /// and is supported by Dart code with this [languageVersion].
+  /// Returns whether [name] is a keyword at [languageVersion].
   ///
-  /// The [name] is normalized by trimming surrounding whitespace
-  /// and converting to lowercase before lookup.
-  ///
-  /// Example usage:
-  ///
-  /// ```dart
-  /// if (keywords.hasKeyword('abstract')) {
-  ///   print('abstract is a keyword');
-  /// }
-  /// ```
+  /// Like [byName], the lookup ignores
+  /// surrounding whitespace and case in [name].
   @useResult
   bool supportsKeyword(String name) {
     final normalizedName = name.trim().toLowerCase();
