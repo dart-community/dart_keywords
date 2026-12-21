@@ -1,48 +1,64 @@
 ## 0.2.0-wip
 
-- Support Dart language version 3.15,
-  which has the same keywords as Dart 3.14.
-  `DartKeywords.latestSupportedLanguageVersion` is now 3.15.
-- Add `DartKeywords.forVersionOrNull` to look up keywords by language version.
-  It returns `null` for versions outside the supported range.
-- Include the requested language version and the supported range in
-  the `ArgumentError` thrown by `DartKeywords.forVersion`.
-- `DartKeywords` now uses `languageVersion` for equality and hashing.
-  Instances for the same language version compare equal and
-  can be used interchangeably as map keys.
-- `DartKeyword` now uses `name`, `kind`, and `introducedVersion` for
-  equality and hashing. Differences in `documentationLinks` are ignored.
-- `DartKeywords.toString()` now includes the requested language version.
-  `DartKeyword.toString()` now uses the public type name and
-  the unqualified kind name, such as `unrestricted`.
-- Replace the `DartKeywords.forLatest()` factory constructor with
-  the `DartKeywords.latest` static field.
-- Rename `DartKeywordReserveType` to `DartKeywordKind` and
-  `DartKeyword.reserveType` to `DartKeyword.kind`.
-  The enum value `DartKeywordReserveType.never` is now
-  `DartKeywordKind.unrestricted`.
-  If you store enum values by name, update `never` to `unrestricted`.
-  The restrictions on each keyword are unchanged.
-- Change the order of the `DartKeywordKind` values and
-  document that their order isn't guaranteed.
-  Avoid relying on a value's `index` or its position in
-  `DartKeywordKind.values`.
-- `DartKeywords.allKeywords` now returns an `Iterable<DartKeyword>`
-  instead of a `List<DartKeyword>`.
-  If you need a list, use `keywords.allKeywords.toList()`.
-- `DartKeywords.allKeywords` now guarantees alphabetical order by name,
-  ignoring case. This places `while` before `with`.
-- `DartKeyword.documentationLinks` now returns an `Iterable<Uri>`
-  instead of a `List<Uri>`.
-- Remove `DartKeywords.supportsKeyword`.
-  Use `keywords.byName(name) != null` to check if a name is a keyword.
+### Breaking changes
+
+#### API migrations
+
+| Before | After |
+| --- | --- |
+| `DartKeywords.forLatest()` | `DartKeywords.latest` |
+| `keywords.supportsKeyword(name)` | `keywords.byName(name) != null` |
+| `keyword.reserveType` | `keyword.kind` |
+| `DartKeywordReserveType` | `DartKeywordKind` |
+| `DartKeywordReserveType.never` | `DartKeywordKind.unrestricted` |
+
+The enum renames don't change where you can use a keyword as an identifier.
+If you store enum values by name, update `never` to `unrestricted`.
+
+#### Behavior and type changes
+
 - `DartKeywords.byName` now matches names exactly, as Dart does,
   instead of ignoring case and surrounding whitespace.
   For example, `byName('function')` now returns `null`
   instead of the `Function` keyword.
-- Require Dart 3.13 or later.
-- Require version `^1.0.0` of `package:language_version`.
-- Require version `^1.17.0` of `package:meta`.
+- `DartKeywords.allKeywords` and `DartKeyword.documentationLinks` now
+  return an `Iterable` instead of a `List`.
+  If you need a list, call `toList()` on the result.
+- The `DartKeywordKind` values are in a different order,
+  which isn't guaranteed to stay the same.
+  Don't rely on a value's `index` or its position in `values`.
+- `DartKeywords` instances for the same language version are now equal,
+  so they count as a single set element or map key.
+
+### Added
+
+- Support for Dart language version 3.15,
+  which has the same keywords as language version 3.14.
+  `DartKeywords.latestSupportedLanguageVersion` is now 3.15,
+  and `DartKeywords.latest` targets that version.
+- `DartKeywords.forVersionOrNull`, which returns `null` for
+  unsupported language versions instead of throwing an `ArgumentError`.
+
+### Changed
+
+- `DartKeywords.allKeywords` is now guaranteed to be
+  in alphabetical order by name, ignoring case.
+  Previously, `with` came before `while`.
+- `DartKeyword` equality and hashing are now documented as based on
+  `name`, `kind`, and `introducedVersion`.
+- The `ArgumentError` thrown by `DartKeywords.forVersion` now includes
+  the requested language version and the supported range.
+- `DartKeywords.toString()` now includes the language version, and
+  `DartKeyword.toString()` now uses the public type name and
+  the unqualified name of the keyword's kind.
+- The API docs now cover more details, such as
+  the restriction on methods named `factory` in language version 3.13 or later.
+
+### Requirements
+
+- Dart SDK 3.13 or later.
+- Version `^1.0.0` of `package:language_version`.
+- Version `^1.17.0` of `package:meta`.
 
 ## 0.1.1
 
