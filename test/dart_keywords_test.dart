@@ -159,6 +159,31 @@ void main() {
     });
   });
 
+  group('DartKeyword equality and hashing', () {
+    final before = DartKeywords.forVersion(const .literal(2, 3));
+    final after = DartKeywords.forVersion(const .literal(2, 4));
+
+    test('unchanged keywords are equal across language versions', () {
+      final first = before.byName('class')!;
+      final second = after.byName('class')!;
+
+      expect(first, second);
+      expect(first.hashCode, second.hashCode);
+    });
+
+    test('distinguishes keywords with different names', () {
+      expect(after.byName('class')!, isNot(after.byName('if')!));
+    });
+
+    test('distinguishes a keyword before and after its kind changes', () {
+      final contextual = before.byName('async')!;
+      final unrestricted = after.byName('async')!;
+
+      expect(contextual, isNot(unrestricted));
+      expect({contextual, unrestricted}, hasLength(2));
+    });
+  });
+
   group('DartKeyword.documentationLinks', () {
     final links = DartKeywords.latest.byName('final')!.documentationLinks;
 

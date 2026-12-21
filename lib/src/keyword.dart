@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 ///
 /// To get a keyword, look it up by name with [DartKeywords.byName],
 /// or iterate over all keywords with [DartKeywords.allKeywords].
+@immutable
 abstract final class DartKeyword {
   /// The keyword exactly as written in Dart code,
   /// such as `class`, `async`, or `Function`.
@@ -55,6 +56,23 @@ abstract final class DartKeyword {
   /// [language version]: https://dart.dev/to/language-version
   @useResult
   LanguageVersion get introducedVersion;
+
+  /// Whether [other] is a [DartKeyword] with
+  /// the same [name], [kind], and [introducedVersion].
+  ///
+  /// Keywords from different language versions can be equal,
+  /// even if their [documentationLinks] differ.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DartKeyword &&
+          name == other.name &&
+          kind == other.kind &&
+          introducedVersion == other.introducedVersion);
+
+  /// A hash code based on [name], [kind], and [introducedVersion].
+  @override
+  int get hashCode => Object.hash(name, kind, introducedVersion);
 }
 
 /// Where a [DartKeyword] can be used as an identifier,
@@ -121,7 +139,7 @@ enum DartKeywordKind {
 /// the language versions it applies to,
 /// from [appliesFromVersion] until [removedOrReplacedVersion].
 @internal
-final class InternalDartKeyword implements DartKeyword {
+final class InternalDartKeyword extends DartKeyword {
   @override
   final String name;
   @override

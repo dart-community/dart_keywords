@@ -7,6 +7,8 @@
 - `DartKeywords` now uses `languageVersion` for equality and hashing.
   Instances for the same language version compare equal and
   can be used interchangeably as map keys.
+- `DartKeyword` now uses `name`, `kind`, and `introducedVersion` for
+  equality and hashing. Differences in `documentationLinks` are ignored.
 - Replace the `DartKeywords.forLatest()` factory constructor with
   the `DartKeywords.latest` static field.
 - Rename `DartKeywordReserveType` to `DartKeywordKind` and

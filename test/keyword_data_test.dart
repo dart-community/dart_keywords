@@ -28,8 +28,48 @@ void main() {
         final matches = internalKeywords
             .where((other) => other.name == entry.name)
             .where((other) => other.appliesTo(start));
-        expect(matches, [entry], reason: '"${entry.name}" in Dart $start');
+        expect(
+          matches,
+          [same(entry)],
+          reason: '"${entry.name}" in Dart $start',
+        );
       }
+    });
+  });
+
+  group('InternalDartKeyword equality and hashing', () {
+    final entry = InternalDartKeyword(
+      name: 'async',
+      kind: .unrestricted,
+      introducedVersion: const .literal(1, 9),
+      appliesFromVersion: const .literal(2, 4),
+    );
+
+    test('ignores documentation links and the applicable version range', () {
+      final other = InternalDartKeyword(
+        name: 'async',
+        kind: .unrestricted,
+        introducedVersion: const .literal(1, 9),
+        appliesFromVersion: const .literal(3, 0),
+        removedOrReplacedVersion: const .literal(3, 1),
+        documentationLinks: [Uri.https('dart.dev', 'keyword/async')],
+      );
+
+      expect(entry, other);
+      expect(other, entry);
+      expect(entry.hashCode, other.hashCode);
+      expect({entry, other}, hasLength(1));
+      expect({entry: 'async'}[other], 'async');
+    });
+
+    test('distinguishes different introduction versions', () {
+      final other = InternalDartKeyword(
+        name: 'async',
+        kind: .unrestricted,
+        introducedVersion: const .literal(2, 4),
+      );
+
+      expect(entry, isNot(other));
     });
   });
 
