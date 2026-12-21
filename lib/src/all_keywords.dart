@@ -554,10 +554,14 @@ final List<InternalDartKeyword> internalKeywords = .unmodifiableOf([
       Uri.https('dart.dev', 'keyword/try'),
     ],
   ),
+  // Implementations stopped accepting `type` as
+  // the name of an extension in Dart 3.2,
+  // even without the experiment flag for extension types,
+  // ahead of extension types in Dart 3.3.
   InternalDartKeyword(
     name: 'type',
     kind: .contextual,
-    introducedVersion: const .literal(3, 3),
+    introducedVersion: const .literal(3, 2),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/type'),
     ],

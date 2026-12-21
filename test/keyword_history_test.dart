@@ -136,5 +136,5 @@ _keywordIntroductions = [
   ('base', .literal(2, 19), .literal(3, 0), .unrestricted),
   ('sealed', .literal(2, 19), .literal(3, 0), .unrestricted),
   ('when', .literal(2, 19), .literal(3, 0), .contextual),
-  ('type', .literal(3, 2), .literal(3, 3), .contextual),
+  ('type', .literal(3, 1), .literal(3, 2), .contextual),
 ];

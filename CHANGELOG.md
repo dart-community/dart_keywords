@@ -41,6 +41,10 @@ If you store enum values by name, update `never` to `unrestricted`.
 
 ### Changed
 
+- The `introducedVersion` of `type` is now 3.2 instead of 3.3,
+  so the keywords for language version 3.2 now include it.
+  Dart 3.2 stopped accepting it as the name of an extension,
+  ahead of adding extension types in Dart 3.3.
 - `DartKeywords.allKeywords` is now guaranteed to be
   in alphabetical order by name, ignoring case.
   Previously, `with` came before `while`.
