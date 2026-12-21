@@ -44,6 +44,16 @@ void main() {
       }
     });
 
+    test('forVersion accepts Dart 1.0 and rejects earlier versions', () {
+      const earliest = DartKeywords.earliestSupportedLanguageVersion;
+      expect(earliest, const LanguageVersion.literal(1, 0));
+      expect(DartKeywords.forVersion(earliest).languageVersion, earliest);
+      expect(
+        () => DartKeywords.forVersion(const .literal(0, 9)),
+        throwsArgumentError,
+      );
+    });
+
     test('forLatest uses the upper bound of the supported range', () {
       const latest = DartKeywords.latestSupportedLanguageVersion;
       expect(DartKeywords.forLatest().languageVersion, latest);
@@ -106,7 +116,7 @@ void main() {
       );
     });
 
-    test('keywords reserved ahead of or with their features', () {
+    group('keyword introductions', () {
       for (final (:name, :before, :introduced, :reserveType) in const [
         (
           name: 'enum',
@@ -118,6 +128,12 @@ void main() {
           name: 'deferred',
           before: LanguageVersion.literal(1, 2),
           introduced: LanguageVersion.literal(1, 3),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'covariant',
+          before: LanguageVersion.literal(1, 21),
+          introduced: LanguageVersion.literal(1, 22),
           reserveType: DartKeywordReserveType.builtInIdentifier,
         ),
         (
@@ -138,17 +154,47 @@ void main() {
           introduced: LanguageVersion.literal(2, 6),
           reserveType: DartKeywordReserveType.builtInIdentifier,
         ),
+        (
+          name: 'late',
+          before: LanguageVersion.literal(2, 11),
+          introduced: LanguageVersion.literal(2, 12),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'required',
+          before: LanguageVersion.literal(2, 11),
+          introduced: LanguageVersion.literal(2, 12),
+          reserveType: DartKeywordReserveType.builtInIdentifier,
+        ),
+        (
+          name: 'when',
+          before: LanguageVersion.literal(2, 19),
+          introduced: LanguageVersion.literal(3, 0),
+          reserveType: DartKeywordReserveType.contextual,
+        ),
+        (
+          name: 'type',
+          before: LanguageVersion.literal(3, 2),
+          introduced: LanguageVersion.literal(3, 3),
+          reserveType: DartKeywordReserveType.contextual,
+        ),
       ]) {
-        if (before != null) {
-          expect(
-            DartKeywords.forVersion(before).supportsKeyword(name),
-            isFalse,
-            reason: '$name in Dart $before',
-          );
-        }
-        final keyword = DartKeywords.forVersion(introduced).byName(name);
-        expect(keyword?.introducedVersion, introduced, reason: name);
-        expect(keyword?.reserveType, reserveType, reason: name);
+        test('$name in Dart $introduced', () {
+          if (before != null) {
+            final previous = DartKeywords.forVersion(before);
+            expect(
+              previous.supportsKeyword(name),
+              isFalse,
+              reason: 'Dart $before',
+            );
+            expect(previous.byName(name), isNull, reason: 'Dart $before');
+          }
+          final keywords = DartKeywords.forVersion(introduced);
+          expect(keywords.supportsKeyword(name), isTrue);
+          final keyword = keywords.byName(name);
+          expect(keyword?.introducedVersion, introduced);
+          expect(keyword?.reserveType, reserveType);
+        });
       }
     });
 
@@ -184,32 +230,118 @@ void main() {
       }
     });
 
-    test('contextual and unrestricted keywords in the latest version', () {
+    group('keywords in the latest version', () {
       Set<String> namesWith(DartKeywordReserveType reserveType) => {
         for (final keyword in DartKeywords.forLatest().allKeywords)
           if (keyword.reserveType == reserveType) keyword.name,
       };
 
-      expect(namesWith(DartKeywordReserveType.contextual), {
-        'await',
-        'on',
-        'type',
-        'when',
-        'yield',
+      test('reserved words', () {
+        expect(namesWith(DartKeywordReserveType.reserved), {
+          'assert',
+          'break',
+          'case',
+          'catch',
+          'class',
+          'const',
+          'continue',
+          'default',
+          'do',
+          'else',
+          'enum',
+          'extends',
+          'false',
+          'final',
+          'finally',
+          'for',
+          'if',
+          'in',
+          'is',
+          'new',
+          'null',
+          'rethrow',
+          'return',
+          'super',
+          'switch',
+          'this',
+          'throw',
+          'true',
+          'try',
+          'var',
+          'void',
+          'with',
+          'while',
+        });
       });
-      expect(namesWith(DartKeywordReserveType.never), {
-        'async',
-        'base',
-        'hide',
-        'of',
-        'sealed',
-        'show',
-        'sync',
+
+      test('built-in identifiers', () {
+        expect(namesWith(DartKeywordReserveType.builtInIdentifier), {
+          'abstract',
+          'as',
+          'covariant',
+          'deferred',
+          'dynamic',
+          'export',
+          'extension',
+          'external',
+          'factory',
+          'Function',
+          'get',
+          'implements',
+          'import',
+          'interface',
+          'late',
+          'library',
+          'mixin',
+          'operator',
+          'part',
+          'required',
+          'set',
+          'static',
+          'typedef',
+        });
+      });
+
+      test('contextual keywords', () {
+        expect(namesWith(DartKeywordReserveType.contextual), {
+          'await',
+          'on',
+          'type',
+          'when',
+          'yield',
+        });
+      });
+
+      test('unrestricted keywords', () {
+        expect(namesWith(DartKeywordReserveType.never), {
+          'async',
+          'base',
+          'hide',
+          'of',
+          'sealed',
+          'show',
+          'sync',
+        });
       });
     });
   });
 
   group('Keyword data', () {
+    test('toString shows the name, reserve type, and introduced version', () {
+      final keyword = InternalDartKeyword(
+        name: 'async',
+        reserveType: DartKeywordReserveType.never,
+        introducedVersion: const .literal(1, 9),
+        appliesFromVersion: const .literal(2, 4),
+      );
+
+      expect(
+        keyword.toString(),
+        'Keyword(name: async, reserveType: DartKeywordReserveType.never, '
+        'introducedVersion: 1.9)',
+      );
+    });
+
     test('the keyword data is unmodifiable', () {
       expect(
         () => internalKeywords[0] = internalKeywords[0],
