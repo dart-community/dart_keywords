@@ -82,9 +82,23 @@ void main() {
     );
   });
 
-  test('DartKeywords.allKeywords returns an unmodifiable list', () {
-    final keywords = DartKeywords.latest.allKeywords;
-    expect(() => keywords[0] = keywords[0], throwsUnsupportedError);
+  group('DartKeywords.allKeywords', () {
+    for (final version in const <LanguageVersion>[
+      // Includes `native` and the original entries for `async` and `Function`.
+      .literal(1, 24),
+      DartKeywords.latestSupportedLanguageVersion,
+    ]) {
+      test('sorts names alphabetically ignoring case at version $version', () {
+        final keywords = DartKeywords.forVersion(version);
+        final names = keywords.allKeywords.map((k) => k.name.toLowerCase());
+        expect(names, orderedEquals(names.toList()..sort()));
+      });
+    }
+
+    test('returns an unmodifiable list', () {
+      final keywords = DartKeywords.latest.allKeywords;
+      expect(() => keywords[0] = keywords[0], throwsUnsupportedError);
+    });
   });
 
   group('DartKeywords.byName', () {

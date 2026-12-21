@@ -124,7 +124,8 @@ final class DartKeywords {
   /// keyed by name, as [forVersionOrNull] does.
   const DartKeywords._(this.languageVersion, this._keywords);
 
-  /// All keywords at [languageVersion].
+  /// All keywords at [languageVersion],
+  /// in alphabetical order by name, ignoring case.
   ///
   /// The returned list is unmodifiable.
   @useResult

@@ -7,6 +7,9 @@ import 'keyword.dart';
 
 /// The keyword entries for every language version this package supports.
 ///
+/// Keep entries in alphabetical order by name, ignoring case.
+/// [DartKeywords.allKeywords] preserves this order.
+///
 /// Entries for keywords that were removed or
 /// whose kind changed stay in this list,
 /// with [InternalDartKeyword.removedOrReplacedVersion]
@@ -592,19 +595,19 @@ final List<InternalDartKeyword> internalKeywords = .unmodifiableOf([
     ],
   ),
   InternalDartKeyword(
-    name: 'with',
-    kind: .reserved,
-    introducedVersion: const .literal(1, 0),
-    documentationLinks: [
-      Uri.https('dart.dev', 'keyword/with'),
-    ],
-  ),
-  InternalDartKeyword(
     name: 'while',
     kind: .reserved,
     introducedVersion: const .literal(1, 0),
     documentationLinks: [
       Uri.https('dart.dev', 'keyword/while'),
+    ],
+  ),
+  InternalDartKeyword(
+    name: 'with',
+    kind: .reserved,
+    introducedVersion: const .literal(1, 0),
+    documentationLinks: [
+      Uri.https('dart.dev', 'keyword/with'),
     ],
   ),
   InternalDartKeyword(
