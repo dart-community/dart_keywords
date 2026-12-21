@@ -69,6 +69,12 @@ void main() {
     });
   });
 
+  test('both lookups preserve a language version between SDK releases', () {
+    const version = LanguageVersion.literal(2, 99);
+    expect(DartKeywords.forVersion(version).languageVersion, version);
+    expect(DartKeywords.forVersionOrNull(version)?.languageVersion, version);
+  });
+
   test('DartKeywords.latest uses the latest supported version', () {
     expect(
       DartKeywords.latest.languageVersion,

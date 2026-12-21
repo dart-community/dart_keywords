@@ -21,11 +21,22 @@ import 'keyword.dart';
 /// }
 /// ```
 ///
+/// ## Supported language versions
+///
+/// This package supports every language version from
+/// [earliestSupportedLanguageVersion] through
+/// [latestSupportedLanguageVersion], inclusive.
+///
+/// If a version in that range falls between Dart SDK releases,
+/// the keyword names and kinds match those of the preceding release.
+/// For example, if you request language version `2.99`,
+/// you get the same keywords as in `2.19` and [languageVersion] is `2.99`.
+///
 /// ## Language versions before Dart 2.8
 ///
 /// Language versioning was introduced in Dart 2.8.
-/// For earlier language versions, this package describes
-/// the language as implemented by the Dart SDK release of the same version.
+/// For earlier versions, this package describes the language as implemented
+/// by the latest Dart SDK release at or before the requested version.
 /// For example, it reports `mixin` as a keyword from Dart 2.0,
 /// as that's when Dart SDKs began reserving it.
 ///
@@ -52,9 +63,8 @@ final class DartKeywords {
 
   /// The earliest language version that this package supports.
   ///
-  /// For versions before language versioning was introduced in Dart 2.8,
-  /// this package describes the Dart SDK release of the same version,
-  /// as explained in the [DartKeywords] docs.
+  /// For how this package handles versions before Dart 2.8,
+  /// reference the details in [DartKeywords].
   static const LanguageVersion earliestSupportedLanguageVersion = .literal(
     1,
     0,

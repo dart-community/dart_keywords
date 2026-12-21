@@ -84,6 +84,16 @@ void main() {
         keyword.name: keyword.kind,
     };
 
+    for (final (version, previous)
+        in const <(LanguageVersion, LanguageVersion)>[
+          (.literal(1, 25), .literal(1, 24)),
+          (.literal(2, 99), .literal(2, 19)),
+        ]) {
+      test('match the preceding SDK release $previous at version $version', () {
+        expect(kindsByName(version), kindsByName(previous));
+      });
+    }
+
     for (final version in const <LanguageVersion>[
       .literal(3, 11),
       .literal(3, 12),
