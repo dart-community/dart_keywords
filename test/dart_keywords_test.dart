@@ -31,21 +31,21 @@ void main() {
     });
   });
 
-  test('DartKeywords.forLatest uses the latest supported version', () {
+  test('DartKeywords.latest uses the latest supported version', () {
     expect(
-      DartKeywords.forLatest().languageVersion,
+      DartKeywords.latest.languageVersion,
       DartKeywords.latestSupportedLanguageVersion,
     );
   });
 
   test('DartKeywords.allKeywords returns an unmodifiable list', () {
-    final keywords = DartKeywords.forLatest().allKeywords;
+    final keywords = DartKeywords.latest.allKeywords;
     expect(() => keywords[0] = keywords[0], throwsUnsupportedError);
   });
 
   group('Keyword lookup', () {
     void expectNoMatch(String name) {
-      final keywords = DartKeywords.forLatest();
+      final keywords = DartKeywords.latest;
       expect(keywords.byName(name), isNull, reason: 'byName("$name")');
       expect(
         keywords.supportsKeyword(name),
@@ -55,7 +55,7 @@ void main() {
     }
 
     test('finds exact matches', () {
-      final keywords = DartKeywords.forLatest();
+      final keywords = DartKeywords.latest;
       for (final name in const ['class', 'Function']) {
         expect(keywords.byName(name)?.name, name);
         expect(

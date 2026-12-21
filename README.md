@@ -41,30 +41,31 @@ import 'package:dart_keywords/dart_keywords.dart';
 import 'package:language_version/language_version.dart';
 
 void main() {
-  // Get the keywords for a language version of 3.0.
+  // Get the keywords for language version `3.0`.
   final dart3Keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 
-  // List all keywords supported by language version 3.0.
+  // Print the name of each keyword.
   for (final keyword in dart3Keywords.allKeywords) {
     print(keyword.name);
   }
 }
 ```
 
-If you don't care about the language version,
-you can use the `DartKeywords.forLatest` factory constructor instead.
-It determines and returns the keywords supported by the
-latest language version that is supported by the package.
+If you don't need to target a specific language version,
+you can use `DartKeywords.latest` instead.
+It provides the keywords for the
+latest Dart language version supported by this package.
+That version can change when you upgrade the package.
 
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
 
 void main() {
-  // Get the keywords for the latest language version supported by the package.
-  final dart3Keywords = DartKeywords.forLatest();
+  // Get the keywords for the latest language version this package supports.
+  final latestKeywords = DartKeywords.latest;
 
-  // List all keywords supported by the latest supported language version.
-  for (final keyword in dart3Keywords.allKeywords) {
+  // Print the name and kind of each keyword.
+  for (final keyword in latestKeywords.allKeywords) {
     print('${keyword.name} (${keyword.kind.name})');
   }
 }
@@ -99,7 +100,7 @@ so Dart reports an error if you leave out a `DartKeywordKind` value.
 import 'package:dart_keywords/dart_keywords.dart';
 
 void main() {
-  final keywords = DartKeywords.forLatest();
+  final keywords = DartKeywords.latest;
 
   for (final name in ['async', 'await', 'required', 'class']) {
     final keyword = keywords.byName(name);
@@ -137,8 +138,7 @@ Access these through the `documentationLinks` instance property.
 import 'package:dart_keywords/dart_keywords.dart';
 
 void main() {
-  final keywords = DartKeywords.forLatest();
-  final classKeyword = keywords.byName('class');
+  final classKeyword = DartKeywords.latest.byName('class');
 
   if (classKeyword != null && classKeyword.documentationLinks.isNotEmpty) {
     print('Learn more about `${classKeyword.name}`:');

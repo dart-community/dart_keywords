@@ -1,9 +1,10 @@
 /// Information about Dart's keywords at each [language version][].
 ///
-/// To look up the keywords at a language version,
-/// create a [DartKeywords] with [DartKeywords.forVersion],
-/// or with [DartKeywords.forLatest] for
+/// If you need to target a specific language version,
+/// use [DartKeywords.forVersion].
+/// Otherwise, [DartKeywords.latest] provides the keywords for
 /// the latest language version this package supports.
+///
 /// Each keyword is a [DartKeyword],
 /// whose [DartKeyword.kind] describes whether and where
 /// it can be used as an identifier.
@@ -12,8 +13,7 @@
 /// import 'package:dart_keywords/dart_keywords.dart';
 ///
 /// void main() {
-///   final keywords = DartKeywords.forLatest();
-///   final awaitKeyword = keywords.byName('await');
+///   final awaitKeyword = DartKeywords.latest.byName('await');
 ///   print(awaitKeyword?.kind); // DartKeywordKind.contextual
 /// }
 /// ```

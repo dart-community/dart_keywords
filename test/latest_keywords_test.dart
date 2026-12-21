@@ -5,7 +5,7 @@ void main() {
   group('Dart ${DartKeywords.latestSupportedLanguageVersion}', () {
     void expectKeywords(DartKeywordKind kind, Set<String> expected) {
       final actual = {
-        for (final keyword in DartKeywords.forLatest().allKeywords)
+        for (final keyword in DartKeywords.latest.allKeywords)
           if (keyword.kind == kind) keyword.name,
       };
       expect(expected.difference(actual), isEmpty, reason: 'Missing keywords');
@@ -18,7 +18,7 @@ void main() {
 
     test('allKeywords contains each name only once', () {
       final seen = <String>{};
-      for (final keyword in DartKeywords.forLatest().allKeywords) {
+      for (final keyword in DartKeywords.latest.allKeywords) {
         expect(
           seen.add(keyword.name),
           isTrue,

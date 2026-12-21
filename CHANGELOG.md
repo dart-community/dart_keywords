@@ -1,5 +1,7 @@
 ## 0.2.0-wip
 
+- Replace the `DartKeywords.forLatest()` factory constructor with
+  the `DartKeywords.latest` static field.
 - Rename `DartKeywordReserveType` to `DartKeywordKind` and
   `DartKeyword.reserveType` to `DartKeyword.kind`.
   The enum value `DartKeywordReserveType.never` is now

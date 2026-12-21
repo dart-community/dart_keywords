@@ -8,7 +8,7 @@ import 'keyword.dart';
 ///
 /// To get the keywords at a language version,
 /// use [DartKeywords.forVersion],
-/// or [DartKeywords.forLatest] for
+/// or [DartKeywords.latest] for
 /// the latest language version this package supports.
 /// Then look up a keyword with [byName] or [supportsKeyword],
 /// or list every keyword with [allKeywords].
@@ -45,7 +45,7 @@ import 'keyword.dart';
 /// [language version]: https://dart.dev/to/language-version
 final class DartKeywords {
   /// The latest language version that [DartKeywords.forVersion] supports,
-  /// and the one that [DartKeywords.forLatest] uses.
+  /// and the one that [DartKeywords.latest] uses.
   ///
   /// Newer releases of this package might increase this version.
   static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
@@ -60,18 +60,19 @@ final class DartKeywords {
     0,
   );
 
+  /// The keywords at [latestSupportedLanguageVersion].
+  ///
+  /// To target a specific language version across package upgrades,
+  /// use [DartKeywords.forVersion].
+  static final DartKeywords latest = .forVersion(
+    latestSupportedLanguageVersion,
+  );
+
   /// The language version whose keywords this instance describes.
   final LanguageVersion languageVersion;
 
   /// The keywords at [languageVersion], keyed by their names.
   final Map<String, DartKeyword> _keywords;
-
-  /// Creates a [DartKeywords] for [latestSupportedLanguageVersion].
-  ///
-  /// To keep the same keywords after upgrading this package,
-  /// use [DartKeywords.forVersion] with a specific version instead.
-  factory DartKeywords.forLatest() =>
-      DartKeywords.forVersion(latestSupportedLanguageVersion);
 
   /// Creates a [DartKeywords] for the specified [languageVersion].
   ///
