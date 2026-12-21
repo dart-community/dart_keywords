@@ -54,6 +54,7 @@ import 'keyword.dart';
 /// Dart 3 SDKs require a language version of 2.12 or later.
 ///
 /// [language version]: https://dart.dev/to/language-version
+@immutable
 final class DartKeywords {
   /// The latest language version that this package supports,
   /// and the one that [DartKeywords.latest] uses.
@@ -144,6 +145,19 @@ final class DartKeywords {
   /// ```
   @useResult
   DartKeyword? byName(String name) => _keywords[name];
+
+  /// Whether [other] is a [DartKeywords] with the same [languageVersion].
+  ///
+  /// Instances for different language versions are unequal
+  /// even if those versions have the same keywords.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DartKeywords && languageVersion == other.languageVersion);
+
+  /// A hash code based on [languageVersion].
+  @override
+  int get hashCode => languageVersion.hashCode;
 }
 
 /// The [ArgumentError] thrown by [DartKeywords.forVersion] when

@@ -4,6 +4,9 @@
   It returns `null` for versions outside the supported range.
 - Include the requested language version and the supported range in
   the `ArgumentError` thrown by `DartKeywords.forVersion`.
+- `DartKeywords` now uses `languageVersion` for equality and hashing.
+  Instances for the same language version compare equal and
+  can be used interchangeably as map keys.
 - Replace the `DartKeywords.forLatest()` factory constructor with
   the `DartKeywords.latest` static field.
 - Rename `DartKeywordReserveType` to `DartKeywordKind` and

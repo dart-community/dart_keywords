@@ -56,9 +56,10 @@ This package supports every language version from
 `DartKeywords.earliestSupportedLanguageVersion` through
 `DartKeywords.latestSupportedLanguageVersion`,
 even if no Dart SDK was released with that version number.
-For example, if you request language version `2.99`,
-you get the same keyword names and kinds as in `2.19`,
-and the `languageVersion` property is still `2.99`.
+Each `DartKeywords` instance retains the requested `languageVersion`
+and uses it for equality and hashing.
+For example, the results for `2.19` and `2.99` are unequal
+even though they have the same keyword names and kinds.
 
 If you don't need to target a specific language version,
 you can use `DartKeywords.latest` instead.

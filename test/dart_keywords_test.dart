@@ -82,6 +82,38 @@ void main() {
     );
   });
 
+  group('DartKeywords equality and hashing', () {
+    test('independent lookups of the same language version are equal', () {
+      final first = DartKeywords.forVersion(LanguageVersion(3, 0));
+      final second = DartKeywords.forVersionOrNull(const .literal(3, 0))!;
+
+      expect(first, second);
+      expect(second, first);
+      expect(first.hashCode, second.hashCode);
+    });
+
+    test('distinguishes language versions with the same keywords', () {
+      final earlier = DartKeywords.forVersion(const .literal(2, 19));
+      final later = DartKeywords.forVersion(const .literal(2, 99));
+
+      expect(earlier, isNot(later));
+      expect({earlier, later}, hasLength(2));
+    });
+
+    test(
+      'latest and an explicit lookup are interchangeable in sets and maps',
+      () {
+        final latest = DartKeywords.latest;
+        final explicit = DartKeywords.forVersion(
+          DartKeywords.latestSupportedLanguageVersion,
+        );
+
+        expect({latest, explicit}, hasLength(1));
+        expect({latest: 'latest'}[explicit], 'latest');
+      },
+    );
+  });
+
   group('DartKeywords.allKeywords', () {
     for (final version in const <LanguageVersion>[
       // Includes `native` and the original entries for `async` and `Function`.
