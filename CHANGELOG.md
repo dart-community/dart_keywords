@@ -9,6 +9,9 @@
   can be used interchangeably as map keys.
 - `DartKeyword` now uses `name`, `kind`, and `introducedVersion` for
   equality and hashing. Differences in `documentationLinks` are ignored.
+- `DartKeywords.toString()` now includes the requested language version.
+  `DartKeyword.toString()` now uses the public type name and
+  the unqualified kind name, such as `unrestricted`.
 - Replace the `DartKeywords.forLatest()` factory constructor with
   the `DartKeywords.latest` static field.
 - Rename `DartKeywordReserveType` to `DartKeywordKind` and

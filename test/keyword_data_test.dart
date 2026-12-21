@@ -96,22 +96,4 @@ void main() {
       }
     }
   });
-
-  test(
-    'InternalDartKeyword.toString shows the original introduction version',
-    () {
-      final keyword = InternalDartKeyword(
-        name: 'async',
-        kind: .unrestricted,
-        introducedVersion: const .literal(1, 9),
-        appliesFromVersion: const .literal(2, 4),
-      );
-
-      expect(
-        keyword.toString(),
-        'Keyword(name: async, kind: DartKeywordKind.unrestricted, '
-        'introducedVersion: 1.9)',
-      );
-    },
-  );
 }

@@ -114,6 +114,11 @@ void main() {
     );
   });
 
+  test('DartKeywords.toString shows the requested language version', () {
+    final keywords = DartKeywords.forVersion(const .literal(2, 99));
+    expect(keywords.toString(), 'DartKeywords(languageVersion: 2.99)');
+  });
+
   group('DartKeywords.allKeywords', () {
     for (final version in const <LanguageVersion>[
       // Includes `native` and the original entries for `async` and `Function`.
@@ -182,6 +187,20 @@ void main() {
       expect(contextual, isNot(unrestricted));
       expect({contextual, unrestricted}, hasLength(2));
     });
+  });
+
+  test('DartKeyword.toString shows the kind at the requested version', () {
+    final before = DartKeywords.forVersion(const .literal(2, 3));
+    final after = DartKeywords.forVersion(const .literal(2, 4));
+
+    expect(
+      before.byName('async')!.toString(),
+      'DartKeyword(name: async, kind: contextual, introducedVersion: 1.9)',
+    );
+    expect(
+      after.byName('async')!.toString(),
+      'DartKeyword(name: async, kind: unrestricted, introducedVersion: 1.9)',
+    );
   });
 
   group('DartKeyword.documentationLinks', () {

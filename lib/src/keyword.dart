@@ -73,6 +73,15 @@ abstract final class DartKeyword {
   /// A hash code based on [name], [kind], and [introducedVersion].
   @override
   int get hashCode => Object.hash(name, kind, introducedVersion);
+
+  /// Returns a debug description with this keyword's
+  /// [name], [kind], and [introducedVersion].
+  @override
+  String toString() =>
+      'DartKeyword('
+      'name: $name, '
+      'kind: ${kind.name}, '
+      'introducedVersion: $introducedVersion)';
 }
 
 /// Where a [DartKeyword] can be used as an identifier,
@@ -193,11 +202,4 @@ final class InternalDartKeyword extends DartKeyword {
         null => true,
         final removedVersion => languageVersion < removedVersion,
       };
-
-  @override
-  String toString() =>
-      'Keyword('
-      'name: $name, '
-      'kind: $kind, '
-      'introducedVersion: $introducedVersion)';
 }

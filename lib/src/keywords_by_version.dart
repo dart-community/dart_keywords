@@ -158,6 +158,10 @@ final class DartKeywords {
   /// A hash code based on [languageVersion].
   @override
   int get hashCode => languageVersion.hashCode;
+
+  /// Returns a debug description with the requested [languageVersion].
+  @override
+  String toString() => 'DartKeywords(languageVersion: $languageVersion)';
 }
 
 /// The [ArgumentError] thrown by [DartKeywords.forVersion] when
