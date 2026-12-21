@@ -53,14 +53,14 @@ void main() {
     () {
       final keyword = InternalDartKeyword(
         name: 'async',
-        reserveType: .never,
+        kind: .unrestricted,
         introducedVersion: const .literal(1, 9),
         appliesFromVersion: const .literal(2, 4),
       );
 
       expect(
         keyword.toString(),
-        'Keyword(name: async, reserveType: DartKeywordReserveType.never, '
+        'Keyword(name: async, kind: DartKeywordKind.unrestricted, '
         'introducedVersion: 1.9)',
       );
     },

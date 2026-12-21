@@ -1,5 +1,11 @@
 ## 0.2.0-wip
 
+- Rename `DartKeywordReserveType` to `DartKeywordKind` and
+  `DartKeyword.reserveType` to `DartKeyword.kind`.
+  The enum value `DartKeywordReserveType.never` is now
+  `DartKeywordKind.unrestricted`.
+  If you store enum values by name, update `never` to `unrestricted`.
+  The restrictions on each keyword are unchanged.
 - The lists returned by `DartKeywords.allKeywords` and
   `DartKeyword.documentationLinks` are now unmodifiable.
 - `DartKeywords.byName` and `DartKeywords.supportsKeyword` now

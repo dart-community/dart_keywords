@@ -3,10 +3,10 @@ import 'package:test/test.dart';
 
 void main() {
   group('Dart ${DartKeywords.latestSupportedLanguageVersion}', () {
-    void expectKeywords(DartKeywordReserveType type, Set<String> expected) {
+    void expectKeywords(DartKeywordKind kind, Set<String> expected) {
       final actual = {
         for (final keyword in DartKeywords.forLatest().allKeywords)
-          if (keyword.reserveType == type) keyword.name,
+          if (keyword.kind == kind) keyword.name,
       };
       expect(expected.difference(actual), isEmpty, reason: 'Missing keywords');
       expect(
@@ -104,7 +104,7 @@ void main() {
     });
 
     test('unrestricted keywords', () {
-      expectKeywords(.never, {
+      expectKeywords(.unrestricted, {
         'async',
         'base',
         'hide',

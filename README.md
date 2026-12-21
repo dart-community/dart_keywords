@@ -1,5 +1,5 @@
 A package for determining information about the keywords supported by
-Dart at a specific [language versions](https://dart.dev/to/language-version).
+Dart at a specific [language version](https://dart.dev/to/language-version).
 
 ## Installation
 
@@ -65,7 +65,7 @@ void main() {
 
   // List all keywords supported by the latest supported language version.
   for (final keyword in dart3Keywords.allKeywords) {
-    print('${keyword.name} (${keyword.reserveType.name})');
+    print('${keyword.name} (${keyword.kind.name})');
   }
 }
 ```
@@ -90,10 +90,10 @@ void main() {
 
 ### Find out if a keyword can be used as an identifier
 
-Each keyword has a `reserveType` that indicates whether it
-can be used as an identifier and what restrictions apply.
-You can use the `byName()` instance method to get details
-about a specific keyword, then check its reservation type.
+Look up a keyword with `byName()` and check its `kind` to
+find out where you can use it as an identifier.
+The following `switch` expression has no wildcard case,
+so Dart reports an error if you leave out a `DartKeywordKind` value.
 
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
@@ -101,34 +101,31 @@ import 'package:dart_keywords/dart_keywords.dart';
 void main() {
   final keywords = DartKeywords.forLatest();
 
-  // Check if the 'async' keyword can be used as an identifier.
-  final asyncKeyword = keywords.byName('async');
-  if (asyncKeyword != null) {
-    switch (asyncKeyword.reserveType) {
-      case DartKeywordReserveType.never:
-        print(
-          '`${asyncKeyword.name}` can be used '
-          'anywhere as an identifier.',
-        );
-      case DartKeywordReserveType.contextual:
-        print(
-          '`${asyncKeyword.name}` can be used '
-          'as an identifier except in specific contexts.',
-        );
-      case DartKeywordReserveType.builtInIdentifier:
-        print(
-          '`${asyncKeyword.name}` can\'t be used '
-          'as a type name or import prefix.',
-        );
-      case DartKeywordReserveType.reserved:
-        print(
-          '`${asyncKeyword.name}` can\'t be used '
-          'as an identifier at all.',
-        );
-    }
+  for (final name in ['async', 'await', 'required', 'class']) {
+    final keyword = keywords.byName(name);
+    if (keyword == null) continue;
+
+    final usage = switch (keyword.kind) {
+      .unrestricted => 'allowed anywhere',
+      .contextual => 'restricted in certain contexts',
+      .builtInIdentifier => 'allowed in most places',
+      .reserved => 'never allowed',
+    };
+    print('As an identifier, `$name` is $usage.');
   }
 }
 ```
+
+| `DartKeywordKind` | Use as an identifier | Examples |
+| --- | --- | --- |
+| `unrestricted` | Allowed anywhere. | `show`, `sealed` |
+| `contextual` | Restricted in specific contexts, such as `await` in an `async` function body. | `await`, `when` |
+| `builtInIdentifier` | Allowed in most places. Can't name a type, type parameter, or extension, or serve as an import prefix. | `abstract`, `required` |
+| `reserved` | Never allowed. | `class`, `if` |
+
+A keyword's kind can change between language versions.
+For example, `async` was `contextual` until Dart 2.4,
+when it became `unrestricted`.
 
 ### Get documentation links to learn more about a keyword
 

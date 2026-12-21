@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 ///
 /// Not every keyword is reserved.
 /// Many can still be used as identifiers in some or all places,
-/// as described by their [reserveType].
+/// as described by their [kind].
 ///
 /// To get a keyword, look it up by name with [DartKeywords.byName],
 /// or list every keyword with [DartKeywords.allKeywords].
@@ -20,16 +20,16 @@ abstract final class DartKeyword {
 
   /// Where, if anywhere, this keyword can be used as an identifier.
   ///
-  /// For example, `class` is [DartKeywordReserveType.reserved],
-  /// so it can't be used as an identifier anywhere,
-  /// while `show` is [DartKeywordReserveType.never],
-  /// so it can be used as one anywhere.
+  /// For example, `class` is [DartKeywordKind.reserved],
+  /// so it can't be used as an identifier.
+  /// The keyword `show` is [DartKeywordKind.unrestricted],
+  /// so it can be used anywhere an identifier is allowed.
   ///
-  /// A keyword's reserve type can change between language versions,
+  /// A keyword's kind can change between language versions,
   /// so this reflects the [DartKeywords.languageVersion] of
   /// the [DartKeywords] that provided this keyword.
   @useResult
-  DartKeywordReserveType get reserveType;
+  DartKeywordKind get kind;
 
   /// Links to documentation and other authoritative resources
   /// about this keyword, such as its page on dart.dev.
@@ -62,37 +62,41 @@ abstract final class DartKeyword {
 /// Where a [DartKeyword] can be used as an identifier,
 /// such as the name of a variable, type, or import prefix.
 ///
-/// A keyword's category reflects the strictest restriction that
+/// A keyword's kind reflects the strictest restriction that
 /// the Dart language specification or any Dart implementation
 /// placed on it in a language version,
 /// not counting features that required an experiment flag.
 ///
-/// A keyword's category can change between language versions.
+/// The kind can change between language versions.
 /// For example, `async` was [contextual] until Dart 2.4,
-/// when it became [never].
+/// when it became [unrestricted].
 ///
 /// To learn more about Dart's keywords,
 /// check out the [keywords table][] on dart.dev.
 ///
 /// [keywords table]: https://dart.dev/language/keywords
-enum DartKeywordReserveType {
-  /// A built-in identifier, which can be used as most identifiers,
-  /// but not as the name of a type, type parameter, or extension,
-  /// or as an import prefix.
+enum DartKeywordKind {
+  /// A built-in identifier, such as `abstract`, `extension`, or `required`.
   ///
+  /// Built-in identifiers can be used in most places,
+  /// but they can't name a type, type parameter, or extension,
+  /// or serve as an import prefix.
   /// For example, `required` can name a variable but not a class.
-  /// Other examples include `abstract` and `extension`.
+  ///
+  /// The built-in identifier `as` has an additional restriction in patterns.
+  /// Like `when`, it can't name a pattern variable or
+  /// stand alone as an identifier pattern.
   builtInIdentifier,
 
-  /// A keyword that can't be used as an identifier in
-  /// the contexts where it has special meaning,
-  /// but can be used as one everywhere else.
+  /// A keyword that can be used as an identifier except in specific contexts.
   ///
   /// For example:
   ///
   /// - `await` and `yield` can't be used as identifiers in
   ///   a function body marked `async`, `async*`, or `sync*`.
-  /// - `when` can't be used as an identifier in a pattern.
+  /// - `when` can't name a pattern variable or
+  ///   stand alone as an identifier pattern.
+  ///   It can be part of a qualified constant such as `C.when`.
   /// - `on` can't be used as the name of an extension or
   ///   to start a statement directly after a `catch` or `on` clause.
   /// - `type` can't be used as the name of an extension.
@@ -103,13 +107,12 @@ enum DartKeywordReserveType {
   /// Examples include `class`, `if`, and `true`.
   reserved,
 
-  /// A keyword that is never reserved,
-  /// so it can be used as an identifier anywhere.
+  /// A keyword that can be used anywhere an identifier is allowed.
   ///
   /// Such a keyword only has special meaning in specific positions,
   /// such as `show` in an import directive.
   /// Other examples include `async`, `hide`, and `sealed`.
-  never,
+  unrestricted,
 }
 
 /// This package's implementation of [DartKeyword].
@@ -124,7 +127,7 @@ final class InternalDartKeyword implements DartKeyword {
   @override
   final String name;
   @override
-  final DartKeywordReserveType reserveType;
+  final DartKeywordKind kind;
   @override
   final List<Uri> documentationLinks;
   @override
@@ -145,7 +148,7 @@ final class InternalDartKeyword implements DartKeyword {
   /// [appliesFromVersion] up to, but not including, this version.
   /// From this version on, either the keyword was removed from the language,
   /// as `native` was in Dart 2.15,
-  /// or another entry describes it with a different [reserveType],
+  /// or another entry describes it with a different [kind],
   /// as `async` has since Dart 2.4.
   @useResult
   final LanguageVersion? removedOrReplacedVersion;
@@ -155,7 +158,7 @@ final class InternalDartKeyword implements DartKeyword {
   /// until [removedOrReplacedVersion], if specified.
   InternalDartKeyword({
     required this.name,
-    required this.reserveType,
+    required this.kind,
     required this.introducedVersion,
     LanguageVersion? appliesFromVersion,
     List<Uri> documentationLinks = const [],
@@ -179,6 +182,6 @@ final class InternalDartKeyword implements DartKeyword {
   String toString() =>
       'Keyword('
       'name: $name, '
-      'reserveType: $reserveType, '
+      'kind: $kind, '
       'introducedVersion: $introducedVersion)';
 }

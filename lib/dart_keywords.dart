@@ -5,7 +5,7 @@
 /// or with [DartKeywords.forLatest] for
 /// the latest language version this package supports.
 /// Each keyword is a [DartKeyword],
-/// whose [DartKeyword.reserveType] describes whether and where
+/// whose [DartKeyword.kind] describes whether and where
 /// it can be used as an identifier.
 ///
 /// ```dart
@@ -14,7 +14,7 @@
 /// void main() {
 ///   final keywords = DartKeywords.forLatest();
 ///   final awaitKeyword = keywords.byName('await');
-///   print(awaitKeyword?.reserveType); // DartKeywordReserveType.contextual
+///   print(awaitKeyword?.kind); // DartKeywordKind.contextual
 /// }
 /// ```
 ///
@@ -24,5 +24,5 @@
 /// @docImport 'src/keywords_by_version.dart';
 library;
 
-export 'src/keyword.dart' show DartKeyword, DartKeywordReserveType;
+export 'src/keyword.dart' show DartKeyword, DartKeywordKind;
 export 'src/keywords_by_version.dart' show DartKeywords;
