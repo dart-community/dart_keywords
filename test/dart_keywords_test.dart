@@ -12,13 +12,13 @@ void main() {
 
     test('accepts the latest supported version', () {
       const latest = DartKeywords.latestSupportedLanguageVersion;
-      expect(latest, const LanguageVersion.literal(3, 14));
+      expect(latest, const LanguageVersion.literal(3, 15));
       expect(DartKeywords.forVersion(latest).languageVersion, latest);
     });
 
     for (final version in const <LanguageVersion>[
       .literal(0, 9),
-      .literal(3, 15),
+      .literal(3, 16),
     ]) {
       test('reports unsupported version $version and the supported range', () {
         const earliest = DartKeywords.earliestSupportedLanguageVersion;
@@ -65,7 +65,7 @@ void main() {
     });
 
     test('returns null for versions above the supported range', () {
-      expect(DartKeywords.forVersionOrNull(const .literal(3, 15)), isNull);
+      expect(DartKeywords.forVersionOrNull(const .literal(3, 16)), isNull);
     });
   });
 

@@ -99,6 +99,7 @@ void main() {
       .literal(3, 12),
       .literal(3, 13),
       .literal(3, 14),
+      .literal(3, 15),
     ]) {
       test('match in Dart 3.10 and $version', () {
         expect(kindsByName(version), kindsByName(const .literal(3, 10)));

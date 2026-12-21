@@ -1,5 +1,8 @@
 ## 0.2.0-wip
 
+- Support Dart language version 3.15,
+  which has the same keywords as Dart 3.14.
+  `DartKeywords.latestSupportedLanguageVersion` is now 3.15.
 - Add `DartKeywords.forVersionOrNull` to look up keywords by language version.
   It returns `null` for versions outside the supported range.
 - Include the requested language version and the supported range in

@@ -63,7 +63,7 @@ final class DartKeywords {
   /// and the one that [DartKeywords.latest] uses.
   ///
   /// Newer releases of this package might increase this version.
-  static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
+  static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 15);
 
   /// The earliest language version that this package supports.
   ///
