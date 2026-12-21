@@ -2,6 +2,8 @@
 
 - Add `DartKeywords.forVersionOrNull` to look up keywords by language version.
   It returns `null` for versions outside the supported range.
+- Include the requested language version and the supported range in
+  the `ArgumentError` thrown by `DartKeywords.forVersion`.
 - Replace the `DartKeywords.forLatest()` factory constructor with
   the `DartKeywords.latest` static field.
 - Rename `DartKeywordReserveType` to `DartKeywordKind` and

@@ -83,25 +83,9 @@ final class DartKeywords {
   /// earlier than [earliestSupportedLanguageVersion] or
   /// later than [latestSupportedLanguageVersion].
   /// To get `null` in that case, use [DartKeywords.forVersionOrNull].
-  factory DartKeywords.forVersion(LanguageVersion languageVersion) {
-    final keywords = forVersionOrNull(languageVersion);
-    if (keywords != null) {
-      return keywords;
-    }
-
-    if (languageVersion < earliestSupportedLanguageVersion) {
-      throw ArgumentError.value(
-        languageVersion,
-        'languageVersion',
-        'Language version must be at least $earliestSupportedLanguageVersion.',
-      );
-    }
-    throw ArgumentError.value(
-      languageVersion,
-      'languageVersion',
-      'Language version must not exceed $latestSupportedLanguageVersion.',
-    );
-  }
+  factory DartKeywords.forVersion(LanguageVersion languageVersion) =>
+      forVersionOrNull(languageVersion) ??
+      (throw _UnsupportedLanguageVersionError._(languageVersion));
 
   /// Returns the keywords at [languageVersion],
   /// or `null` if this package doesn't support that version.
@@ -151,4 +135,25 @@ final class DartKeywords {
   /// ```
   @useResult
   DartKeyword? byName(String name) => _keywords[name];
+}
+
+/// The [ArgumentError] thrown by [DartKeywords.forVersion] when
+/// this package doesn't support the requested language version.
+final class _UnsupportedLanguageVersionError extends ArgumentError {
+  /// Creates an error that reports [version] and the supported range.
+  _UnsupportedLanguageVersionError._(LanguageVersion version)
+    : super.value(
+        version,
+        'languageVersion',
+        'Unsupported Dart language version $version. '
+            'This package supports versions '
+            '${DartKeywords.earliestSupportedLanguageVersion} through '
+            '${DartKeywords.latestSupportedLanguageVersion}.',
+      );
+
+  // The message already includes the version.
+  // `ArgumentError.toString()` would append
+  // "Instance of 'LanguageVersion'" for the invalid value.
+  @override
+  String toString() => 'Invalid argument ($name): $message';
 }

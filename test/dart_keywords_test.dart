@@ -16,19 +16,29 @@ void main() {
       expect(DartKeywords.forVersion(latest).languageVersion, latest);
     });
 
-    test('throws ArgumentError for versions below the supported range', () {
-      expect(
-        () => DartKeywords.forVersion(const .literal(0, 9)),
-        throwsArgumentError,
-      );
-    });
+    for (final version in const <LanguageVersion>[
+      .literal(0, 9),
+      .literal(3, 15),
+    ]) {
+      test('reports unsupported version $version and the supported range', () {
+        const earliest = DartKeywords.earliestSupportedLanguageVersion;
+        const latest = DartKeywords.latestSupportedLanguageVersion;
+        final message =
+            'Unsupported Dart language version $version. '
+            'This package supports versions $earliest through $latest.';
 
-    test('throws ArgumentError for versions above the supported range', () {
-      expect(
-        () => DartKeywords.forVersion(const .literal(3, 15)),
-        throwsArgumentError,
-      );
-    });
+        expect(
+          () => DartKeywords.forVersion(version),
+          throwsA(
+            isA<ArgumentError>()
+                .having((e) => e.name, 'name', 'languageVersion')
+                .having((e) => e.invalidValue, 'invalidValue', version)
+                .having((e) => e.message, 'message', message)
+                .having((e) => e.toString(), 'toString()', endsWith(message)),
+          ),
+        );
+      });
+    }
   });
 
   group('DartKeywords.forVersionOrNull', () {
