@@ -7,9 +7,12 @@ import 'keyword.dart';
 /// The keywords of the Dart language at a specific [language version][].
 ///
 /// To get the keywords at a specific language version,
-/// use [DartKeywords.forVersion] or [DartKeywords.forVersionOrNull].
+/// use [DartKeywords.forVersion].
+/// If you prefer to get `null` for an unsupported version,
+/// use [DartKeywords.forVersionOrNull].
 /// For the latest language version this package supports,
 /// use [DartKeywords.latest].
+///
 /// Then look up a keyword with [byName]
 /// or iterate over all keywords with [allKeywords].
 ///
@@ -17,7 +20,7 @@ import 'keyword.dart';
 /// final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 ///
 /// if (keywords.byName('sealed') != null) {
-///   print('`sealed` is a keyword in Dart 3.0.');
+///   print('`sealed` is a keyword in Dart language version 3.0.');
 /// }
 /// ```
 ///
@@ -37,8 +40,8 @@ import 'keyword.dart';
 /// Language versioning was introduced in Dart 2.8.
 /// For earlier versions, this package describes the language as implemented
 /// by the latest Dart SDK release at or before the requested version.
-/// For example, it reports `mixin` as a keyword from Dart 2.0,
-/// as that's when Dart SDKs began reserving it.
+/// For example, `mixin` first appears in the results for version `2.0`,
+/// when the Dart SDK began treating it as a built-in identifier.
 ///
 /// Dart SDKs from 2.8 until Dart 3 accept code at these earlier versions,
 /// but don't always treat it the same way.
@@ -135,10 +138,11 @@ final class DartKeywords {
   ///
   /// As in Dart code, [name] must match the keyword exactly,
   /// including its case and without surrounding whitespace.
-  /// For example, `Function` is a keyword, but `function` isn't.
+  /// For example, `byName('class')` finds a keyword,
+  /// while `byName('Class')` and `byName(' class ')` return `null`.
   ///
   /// ```dart
-  /// final classKeyword = keywords.byName('class');
+  /// final classKeyword = DartKeywords.latest.byName('class');
   /// if (classKeyword != null) {
   ///   print('`class` was introduced in ${classKeyword.introducedVersion}.');
   /// }

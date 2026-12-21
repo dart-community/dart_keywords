@@ -42,16 +42,19 @@ abstract final class DartKeyword {
   @useResult
   Iterable<Uri> get documentationLinks;
 
-  /// The Dart [language version][] that introduced this keyword.
+  /// The Dart [language version][] in which [name] first became a keyword.
   ///
-  /// This can be earlier than the language feature that uses the keyword,
-  /// as some keywords were reserved in advance.
-  /// For example, `mixin` was introduced in Dart 2.0,
-  /// ahead of mixin declarations in Dart 2.1.
+  /// This version stays the same if the keyword's [kind] changes.
+  /// For example, `async` was introduced in Dart 1.9 and became
+  /// [DartKeywordKind.unrestricted] in Dart 2.4.
+  ///
+  /// A keyword can also predate the feature that uses it.
+  /// `mixin` became a keyword in Dart 2.0,
+  /// before Dart 2.1 added mixin declarations.
   ///
   /// For a keyword introduced before language versioning existed in Dart 2.8,
   /// this is the Dart SDK release that introduced it.
-  /// To learn more, check out the [DartKeywords] docs.
+  /// To learn more, reference the [DartKeywords] documentation.
   ///
   /// [language version]: https://dart.dev/to/language-version
   @useResult

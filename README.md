@@ -21,15 +21,13 @@ dart pub add language_version
 
 ## Usage
 
-The package contains a singular built-in library:
+Use `DartKeywords` from `package:dart_keywords/dart_keywords.dart`
+to look up a keyword with `byName` or iterate over `allKeywords`
+at a specific language version.
 
-- `package:dart_keywords/dart_keywords.dart`
-
-  Provides the `DartKeywords` type for determining the keywords supported by
-  Dart code at a specific language version.
-  Keywords are represented as a `DartKeyword` which provides information
-  about the keyword's name, ability to be used as an identifier,
-  and when support for it was introduced.
+Each `DartKeyword` records its name and when it was introduced.
+Its `kind` is a `DartKeywordKind` that describes where, if anywhere,
+you can use the keyword as an identifier.
 
 ### Determine the keywords supported by a language version
 
@@ -84,9 +82,11 @@ void main() {
 ### Check if a name is a keyword
 
 To check if a name is a keyword at a specific language version,
-use the `DartKeywords.byName()` instance method.
+use the `DartKeywords.byName` instance method.
 It returns a `DartKeyword` if the name matches a keyword exactly,
 or `null` otherwise.
+For example, `byName('class')` finds a keyword,
+while `byName('Class')` and `byName(' class ')` return `null`.
 
 If you're unsure whether this package supports the language version,
 use `DartKeywords.forVersionOrNull` to look it up first.
@@ -113,7 +113,7 @@ void main() {
 
 ### Find out if a keyword can be used as an identifier
 
-Look up a keyword with `byName()` and check its `kind` to
+Look up a keyword with `byName` and check its `kind` to
 find out where you can use it as an identifier.
 The following `switch` expression has no wildcard case,
 so Dart reports an error if you leave out a `DartKeywordKind` value.
@@ -146,9 +146,9 @@ void main() {
 | `builtInIdentifier` | Allowed in most places. Can't name a type, type parameter, or extension, or serve as an import prefix. | `abstract`, `required` |
 | `reserved` | Never allowed. | `class`, `if` |
 
-A keyword's kind can change between language versions.
-For example, `async` was `contextual` until Dart 2.4,
-when it became `unrestricted`.
+A keyword's `kind` can change while its `introducedVersion` stays the same.
+For example, `async` was introduced in Dart 1.9 as a `contextual` keyword
+and became `unrestricted` in Dart 2.4.
 
 ### Get documentation links to learn more about a keyword
 
