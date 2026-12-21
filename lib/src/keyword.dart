@@ -135,9 +135,15 @@ enum DartKeywordKind {
   /// or serve as an import prefix.
   /// For example, `required` can name a variable but not a class.
   ///
-  /// The built-in identifier `as` has an additional restriction in patterns.
-  /// Like `when`, it can't name a pattern variable or
-  /// stand alone as an identifier pattern.
+  /// Some built-in identifiers have additional restrictions:
+  ///
+  /// - `as`, like `when`, can't name a pattern variable or
+  ///   stand alone as an identifier pattern.
+  /// - `factory` can't name an instance method
+  ///   declared without a return type in language version 3.13 or later,
+  ///   which treats such a declaration as a factory constructor.
+  ///   It can still name one that has a return type,
+  ///   such as `void factory() {}`.
   builtInIdentifier,
 
   /// A reserved word, which can't be used as an identifier anywhere.
