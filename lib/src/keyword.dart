@@ -39,6 +39,11 @@ abstract final class DartKeyword {
   /// such as `final` for both variables and classes,
   /// might have a link for each.
   /// If no documentation is available, the iterable is empty.
+  ///
+  /// The links aren't specific to a language version,
+  /// so they can cover uses of the keyword that were added later.
+  /// For example, the links for `final` include final classes
+  /// even in language versions before 3.0, which introduced them.
   @useResult
   Iterable<Uri> get documentationLinks;
 
