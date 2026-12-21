@@ -17,7 +17,8 @@
   If you need a list, use `keywords.allKeywords.toList()`.
 - `DartKeywords.allKeywords` now guarantees alphabetical order by name,
   ignoring case. This places `while` before `with`.
-- The list returned by `DartKeyword.documentationLinks` is now unmodifiable.
+- `DartKeyword.documentationLinks` now returns an `Iterable<Uri>`
+  instead of a `List<Uri>`.
 - Remove `DartKeywords.supportsKeyword`.
   Use `keywords.byName(name) != null` to check if a name is a keyword.
 - `DartKeywords.byName` now matches names exactly, as Dart does,

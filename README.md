@@ -151,21 +151,18 @@ when it became `unrestricted`.
 
 ### Get documentation links to learn more about a keyword
 
-Keywords might have associated documentation links that link to
-official information or guidelines about their usage.
-Access these through the `documentationLinks` instance property.
+To find documentation about a keyword, iterate over its `documentationLinks`.
+For example, `final` has separate links for variables and classes.
 
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
 
 void main() {
-  final classKeyword = DartKeywords.latest.byName('class');
+  final keyword = DartKeywords.latest.byName('final');
+  if (keyword == null) return;
 
-  if (classKeyword != null && classKeyword.documentationLinks.isNotEmpty) {
-    print('Learn more about `${classKeyword.name}`:');
-    for (final link in classKeyword.documentationLinks) {
-      print('  - $link');
-    }
+  for (final link in keyword.documentationLinks) {
+    print(link);
   }
 }
 ```

@@ -37,11 +37,9 @@ abstract final class DartKeyword {
   /// A keyword with multiple uses,
   /// such as `final` for both variables and classes,
   /// might have a link for each.
-  /// If no documentation is available, the list is empty.
-  ///
-  /// The list is unmodifiable.
+  /// If no documentation is available, the iterable is empty.
   @useResult
-  List<Uri> get documentationLinks;
+  Iterable<Uri> get documentationLinks;
 
   /// The Dart [language version][] that introduced this keyword.
   ///

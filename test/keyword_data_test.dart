@@ -33,6 +33,15 @@ void main() {
     });
   });
 
+  test('InternalDartKeyword.documentationLinks is empty by default', () {
+    final keyword = InternalDartKeyword(
+      name: 'class',
+      kind: .reserved,
+      introducedVersion: const .literal(1, 0),
+    );
+    expect(keyword.documentationLinks, isEmpty);
+  });
+
   test('InternalDartKeyword.documentationLinks is unmodifiable', () {
     for (final entry in internalKeywords) {
       final links = entry.documentationLinks;

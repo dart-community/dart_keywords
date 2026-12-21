@@ -126,4 +126,23 @@ void main() {
       expect(keywords.byName('class '), isNull);
     });
   });
+
+  group('DartKeyword.documentationLinks', () {
+    final links = DartKeywords.latest.byName('final')!.documentationLinks;
+
+    test('includes links for final variables and final classes', () {
+      expect(
+        links,
+        containsAll([
+          Uri.https('dart.dev', 'keyword/final'),
+          Uri.https('dart.dev', 'keyword/final-class'),
+        ]),
+      );
+    });
+
+    test('can be iterated more than once in the same order', () {
+      final firstPass = links.toList();
+      expect(links, orderedEquals(firstPass));
+    });
+  });
 }
