@@ -2,7 +2,7 @@ name: dart_keywords
 description: >-
   Look up Dart keywords by language version and
   determine where they can be used as identifiers.
-version: 0.2.0-wip
+version: 0.2.0
 repository: https://github.com/dart-community/dart_keywords
 topics:
   - code-generation

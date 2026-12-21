@@ -1,4 +1,8 @@
-## 0.2.0-wip
+## 0.2.0
+
+This release refines the API ahead of a future stable release,
+so it includes several breaking changes.
+Most code should only need the renames in the following table.
 
 ### Breaking changes
 
