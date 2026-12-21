@@ -11,7 +11,7 @@ import 'package:meta/meta.dart';
 /// as described by their [kind].
 ///
 /// To get a keyword, look it up by name with [DartKeywords.byName],
-/// or list every keyword with [DartKeywords.allKeywords].
+/// or iterate over all keywords with [DartKeywords.allKeywords].
 abstract final class DartKeyword {
   /// The keyword exactly as written in Dart code,
   /// such as `class`, `async`, or `Function`.

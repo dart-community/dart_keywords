@@ -12,10 +12,12 @@
   `DartKeywordKind.unrestricted`.
   If you store enum values by name, update `never` to `unrestricted`.
   The restrictions on each keyword are unchanged.
-- The lists returned by `DartKeywords.allKeywords` and
-  `DartKeyword.documentationLinks` are now unmodifiable.
+- `DartKeywords.allKeywords` now returns an `Iterable<DartKeyword>`
+  instead of a `List<DartKeyword>`.
+  If you need a list, use `keywords.allKeywords.toList()`.
 - `DartKeywords.allKeywords` now guarantees alphabetical order by name,
   ignoring case. This places `while` before `with`.
+- The list returned by `DartKeyword.documentationLinks` is now unmodifiable.
 - Remove `DartKeywords.supportsKeyword`.
   Use `keywords.byName(name) != null` to check if a name is a keyword.
 - `DartKeywords.byName` now matches names exactly, as Dart does,

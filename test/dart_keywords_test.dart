@@ -95,9 +95,10 @@ void main() {
       });
     }
 
-    test('returns an unmodifiable list', () {
+    test('can be iterated more than once in the same order', () {
       final keywords = DartKeywords.latest.allKeywords;
-      expect(() => keywords[0] = keywords[0], throwsUnsupportedError);
+      final firstPass = [for (final keyword in keywords) keyword.name];
+      expect(keywords.map((k) => k.name), orderedEquals(firstPass));
     });
   });
 

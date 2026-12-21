@@ -45,7 +45,7 @@ void main() {
   // Get the keywords for language version `3.0`.
   final dart3Keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 
-  // Print the keyword names in alphabetical order, ignoring case.
+  // Print the name of each keyword.
   for (final keyword in dart3Keywords.allKeywords) {
     print(keyword.name);
   }

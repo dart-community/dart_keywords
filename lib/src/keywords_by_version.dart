@@ -11,7 +11,7 @@ import 'keyword.dart';
 /// For the latest language version this package supports,
 /// use [DartKeywords.latest].
 /// Then look up a keyword with [byName]
-/// or list every keyword with [allKeywords].
+/// or iterate over all keywords with [allKeywords].
 ///
 /// ```dart
 /// final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
@@ -126,10 +126,8 @@ final class DartKeywords {
 
   /// All keywords at [languageVersion],
   /// in alphabetical order by name, ignoring case.
-  ///
-  /// The returned list is unmodifiable.
   @useResult
-  List<DartKeyword> get allKeywords => .unmodifiableOf(_keywords.values);
+  Iterable<DartKeyword> get allKeywords => _keywords.values;
 
   /// Returns the keyword named [name] at [languageVersion],
   /// or `null` if [name] isn't a keyword at that version.
