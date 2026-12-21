@@ -1,8 +1,14 @@
 name: dart_keywords
 description: >-
-  Information about Dart keywords by language version.
+  Look up Dart keywords by language version and
+  determine where they can be used as identifiers.
 version: 0.2.0-wip
 repository: https://github.com/dart-community/dart_keywords
+topics:
+  - code-generation
+  - identifiers
+  - keywords
+  - tooling
 
 environment:
   sdk: ^3.13.0
