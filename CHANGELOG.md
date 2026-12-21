@@ -10,8 +10,9 @@
   The restrictions on each keyword are unchanged.
 - The lists returned by `DartKeywords.allKeywords` and
   `DartKeyword.documentationLinks` are now unmodifiable.
-- `DartKeywords.byName` and `DartKeywords.supportsKeyword` now
-  match names exactly, as Dart does,
+- Remove `DartKeywords.supportsKeyword`.
+  Use `keywords.byName(name) != null` to check if a name is a keyword.
+- `DartKeywords.byName` now matches names exactly, as Dart does,
   instead of ignoring case and surrounding whitespace.
   For example, `byName('function')` now returns `null`
   instead of the `Function` keyword.

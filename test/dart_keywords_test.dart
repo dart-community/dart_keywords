@@ -43,42 +43,28 @@ void main() {
     expect(() => keywords[0] = keywords[0], throwsUnsupportedError);
   });
 
-  group('Keyword lookup', () {
-    void expectNoMatch(String name) {
-      final keywords = DartKeywords.latest;
-      expect(keywords.byName(name), isNull, reason: 'byName("$name")');
-      expect(
-        keywords.supportsKeyword(name),
-        isFalse,
-        reason: 'supportsKeyword("$name")',
-      );
-    }
+  group('DartKeywords.byName', () {
+    final keywords = DartKeywords.latest;
 
     test('finds exact matches', () {
-      final keywords = DartKeywords.latest;
       for (final name in const ['class', 'Function']) {
         expect(keywords.byName(name)?.name, name);
-        expect(
-          keywords.supportsKeyword(name),
-          isTrue,
-          reason: 'supportsKeyword("$name")',
-        );
       }
     });
 
-    test('returns no match for an ordinary identifier', () {
-      expectNoMatch('identifier');
+    test('returns null for an ordinary identifier', () {
+      expect(keywords.byName('identifier'), isNull);
     });
 
     test('is case-sensitive', () {
-      expectNoMatch('function');
-      expectNoMatch('Class');
-      expectNoMatch('CLASS');
+      expect(keywords.byName('function'), isNull);
+      expect(keywords.byName('Class'), isNull);
+      expect(keywords.byName('CLASS'), isNull);
     });
 
     test('does not trim surrounding whitespace', () {
-      expectNoMatch(' class');
-      expectNoMatch('class ');
+      expect(keywords.byName(' class'), isNull);
+      expect(keywords.byName('class '), isNull);
     });
   });
 }

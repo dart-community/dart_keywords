@@ -5,25 +5,14 @@ void main() {
   final keywordsBeforeDart3 = DartKeywords.forVersion(LanguageVersion(2, 19));
   final keywordsInDart3 = DartKeywords.forVersion(LanguageVersion(3, 0));
 
-  // Since 'sealed' is a valid keyword in Dart language version 3.0,
-  // this call will print a message indicating that the keyword is supported.
-  throwIfNotSupported(keywordsInDart3, keyword: 'sealed');
+  // Check if `sealed` is a keyword in Dart 2.19.
+  print(keywordsBeforeDart3.byName('sealed') != null); // false
 
-  // Since 'sealed' is not a valid keyword in Dart language version 2.19,
-  // this call will throw an error.
-  throwIfNotSupported(keywordsBeforeDart3, keyword: 'sealed');
-}
-
-void throwIfNotSupported(DartKeywords keywords, {required String keyword}) {
-  if (keywords.supportsKeyword(keyword)) {
-    print(
-      'The keyword "$keyword" is supported in '
-      'language version ${keywords.languageVersion}',
-    );
-  } else {
-    throw StateError(
-      'The keyword "$keyword" is not supported in '
-      'language version ${keywords.languageVersion}',
-    );
+  // Look up `sealed` in Dart 3.0 to learn when it was introduced
+  // and whether it can be used as an identifier.
+  final keyword = keywordsInDart3.byName('sealed');
+  if (keyword != null) {
+    print(keyword.introducedVersion); // 3.0
+    print(keyword.kind); // DartKeywordKind.unrestricted
   }
 }

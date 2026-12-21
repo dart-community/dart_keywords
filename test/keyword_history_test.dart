@@ -15,13 +15,10 @@ void main() {
       test('"$name" first appears in Dart $introduced', () {
         final previous = DartKeywords.forVersion(before);
         expect(previous.byName(name), isNull, reason: 'Dart $before');
-        expect(previous.supportsKeyword(name), isFalse, reason: 'Dart $before');
 
-        final current = DartKeywords.forVersion(introduced);
-        final keyword = current.byName(name);
+        final keyword = DartKeywords.forVersion(introduced).byName(name);
         expect(keyword?.introducedVersion, introduced);
         expect(keyword?.kind, kind);
-        expect(current.supportsKeyword(name), isTrue);
       });
     }
   });
@@ -65,12 +62,8 @@ void main() {
       .literal(2, 14),
     ]) {
       test('is unrestricted in Dart $version', () {
-        final keywords = DartKeywords.forVersion(version);
-        expect(
-          keywords.byName('native')?.kind,
-          DartKeywordKind.unrestricted,
-        );
-        expect(keywords.supportsKeyword('native'), isTrue);
+        final keyword = DartKeywords.forVersion(version).byName('native');
+        expect(keyword?.kind, DartKeywordKind.unrestricted);
       });
     }
 
@@ -81,7 +74,6 @@ void main() {
       test('is no longer a keyword in Dart $version', () {
         final keywords = DartKeywords.forVersion(version);
         expect(keywords.byName('native'), isNull);
-        expect(keywords.supportsKeyword('native'), isFalse);
       });
     }
   });

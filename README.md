@@ -71,10 +71,12 @@ void main() {
 }
 ```
 
-### Check if a keyword exists or is supported by a language version
+### Check if a name is a keyword
 
-If you just want to check if the specified language version supports a keyword,
-use the `supportsKeyword()` instance method.
+To check if a name is a keyword at a specific language version,
+use the `DartKeywords.byName()` instance method.
+It returns a `DartKeyword` if the name matches a keyword exactly,
+or `null` otherwise.
 
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
@@ -83,7 +85,7 @@ import 'package:language_version/language_version.dart';
 void main() {
   final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 
-  if (keywords.supportsKeyword('sealed')) {
+  if (keywords.byName('sealed') != null) {
     print('`sealed` is a keyword in Dart code with language version 3.0.');
   }
 }

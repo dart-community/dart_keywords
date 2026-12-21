@@ -10,13 +10,13 @@ import 'keyword.dart';
 /// use [DartKeywords.forVersion],
 /// or [DartKeywords.latest] for
 /// the latest language version this package supports.
-/// Then look up a keyword with [byName] or [supportsKeyword],
+/// Then look up a keyword with [byName]
 /// or list every keyword with [allKeywords].
 ///
 /// ```dart
 /// final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
 ///
-/// if (keywords.supportsKeyword('sealed')) {
+/// if (keywords.byName('sealed') != null) {
 ///   print('`sealed` is a keyword in Dart 3.0.');
 /// }
 /// ```
@@ -123,7 +123,6 @@ final class DartKeywords {
   /// As in Dart code, [name] must match the keyword exactly,
   /// including its case and without surrounding whitespace.
   /// For example, `Function` is a keyword, but `function` isn't.
-  /// To only check whether [name] is a keyword, use [supportsKeyword].
   ///
   /// ```dart
   /// final classKeyword = keywords.byName('class');
@@ -133,10 +132,4 @@ final class DartKeywords {
   /// ```
   @useResult
   DartKeyword? byName(String name) => _keywords[name];
-
-  /// Returns whether [name] is a keyword at [languageVersion].
-  ///
-  /// Like [byName], [name] must match the keyword exactly.
-  @useResult
-  bool supportsKeyword(String name) => _keywords.containsKey(name);
 }
