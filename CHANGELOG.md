@@ -20,6 +20,10 @@
   `DartKeywordKind.unrestricted`.
   If you store enum values by name, update `never` to `unrestricted`.
   The restrictions on each keyword are unchanged.
+- Change the order of the `DartKeywordKind` values and
+  document that their order isn't guaranteed.
+  Avoid relying on a value's `index` or its position in
+  `DartKeywordKind.values`.
 - `DartKeywords.allKeywords` now returns an `Iterable<DartKeyword>`
   instead of a `List<DartKeyword>`.
   If you need a list, use `keywords.allKeywords.toList()`.

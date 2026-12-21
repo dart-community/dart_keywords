@@ -99,22 +99,20 @@ abstract final class DartKeyword {
 /// For example, `async` was [contextual] until Dart 2.4,
 /// when it became [unrestricted].
 ///
+/// The order of the values isn't guaranteed and might change,
+/// so don't rely on their [index] or their position in [values].
+///
 /// To learn more about Dart's keywords,
 /// check out the [keywords table][] on dart.dev.
 ///
 /// [keywords table]: https://dart.dev/language/keywords
 enum DartKeywordKind {
-  /// A built-in identifier, such as `abstract`, `extension`, or `required`.
+  /// A keyword that can be used anywhere an identifier is allowed.
   ///
-  /// Built-in identifiers can be used in most places,
-  /// but they can't name a type, type parameter, or extension,
-  /// or serve as an import prefix.
-  /// For example, `required` can name a variable but not a class.
-  ///
-  /// The built-in identifier `as` has an additional restriction in patterns.
-  /// Like `when`, it can't name a pattern variable or
-  /// stand alone as an identifier pattern.
-  builtInIdentifier,
+  /// Such a keyword only has special meaning in specific positions,
+  /// such as `show` in an import directive.
+  /// Other examples include `async`, `hide`, and `sealed`.
+  unrestricted,
 
   /// A keyword that can be used as an identifier except in specific contexts.
   ///
@@ -130,17 +128,22 @@ enum DartKeywordKind {
   /// - `type` can't be used as the name of an extension.
   contextual,
 
+  /// A built-in identifier, such as `abstract`, `extension`, or `required`.
+  ///
+  /// Built-in identifiers can be used in most places,
+  /// but they can't name a type, type parameter, or extension,
+  /// or serve as an import prefix.
+  /// For example, `required` can name a variable but not a class.
+  ///
+  /// The built-in identifier `as` has an additional restriction in patterns.
+  /// Like `when`, it can't name a pattern variable or
+  /// stand alone as an identifier pattern.
+  builtInIdentifier,
+
   /// A reserved word, which can't be used as an identifier anywhere.
   ///
   /// Examples include `class`, `if`, and `true`.
   reserved,
-
-  /// A keyword that can be used anywhere an identifier is allowed.
-  ///
-  /// Such a keyword only has special meaning in specific positions,
-  /// such as `show` in an import directive.
-  /// Other examples include `async`, `hide`, and `sealed`.
-  unrestricted,
 }
 
 /// This package's implementation of [DartKeyword].
