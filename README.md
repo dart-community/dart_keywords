@@ -35,6 +35,7 @@ The package contains a singular built-in library:
 
 To access the keywords supported by a specific Dart language version,
 use the `DartKeywords.forVersion` factory constructor.
+It throws an `ArgumentError` if this package doesn't support that version.
 
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
@@ -78,15 +79,25 @@ use the `DartKeywords.byName()` instance method.
 It returns a `DartKeyword` if the name matches a keyword exactly,
 or `null` otherwise.
 
+If you're unsure whether this package supports the language version,
+use `DartKeywords.forVersionOrNull` to look it up first.
+It returns `null` for unsupported versions, so you can handle that case
+separately from a name that isn't a keyword.
+
 ```dart
 import 'package:dart_keywords/dart_keywords.dart';
 import 'package:language_version/language_version.dart';
 
 void main() {
-  final keywords = DartKeywords.forVersion(LanguageVersion(3, 0));
+  final version = LanguageVersion(3, 0);
+  final keywords = DartKeywords.forVersionOrNull(version);
 
-  if (keywords.byName('sealed') != null) {
-    print('`sealed` is a keyword in Dart code with language version 3.0.');
+  if (keywords == null) {
+    print('No keyword data for Dart language version $version.');
+  } else if (keywords.byName('sealed') != null) {
+    print('`sealed` is a keyword in Dart language version $version.');
+  } else {
+    print('`sealed` is not a keyword in Dart language version $version.');
   }
 }
 ```

@@ -1,7 +1,7 @@
 /// Information about Dart's keywords at each [language version][].
 ///
 /// If you need to target a specific language version,
-/// use [DartKeywords.forVersion].
+/// use [DartKeywords.forVersion] or [DartKeywords.forVersionOrNull].
 /// Otherwise, [DartKeywords.latest] provides the keywords for
 /// the latest language version this package supports.
 ///

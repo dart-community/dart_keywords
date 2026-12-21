@@ -6,10 +6,10 @@ import 'keyword.dart';
 
 /// The keywords of the Dart language at a specific [language version][].
 ///
-/// To get the keywords at a language version,
-/// use [DartKeywords.forVersion],
-/// or [DartKeywords.latest] for
-/// the latest language version this package supports.
+/// To get the keywords at a specific language version,
+/// use [DartKeywords.forVersion] or [DartKeywords.forVersionOrNull].
+/// For the latest language version this package supports,
+/// use [DartKeywords.latest].
 /// Then look up a keyword with [byName]
 /// or list every keyword with [allKeywords].
 ///
@@ -44,13 +44,13 @@ import 'keyword.dart';
 ///
 /// [language version]: https://dart.dev/to/language-version
 final class DartKeywords {
-  /// The latest language version that [DartKeywords.forVersion] supports,
+  /// The latest language version that this package supports,
   /// and the one that [DartKeywords.latest] uses.
   ///
   /// Newer releases of this package might increase this version.
   static const LanguageVersion latestSupportedLanguageVersion = .literal(3, 14);
 
-  /// The earliest language version that [DartKeywords.forVersion] supports.
+  /// The earliest language version that this package supports.
   ///
   /// For versions before language versioning was introduced in Dart 2.8,
   /// this package describes the Dart SDK release of the same version,
@@ -82,7 +82,13 @@ final class DartKeywords {
   /// Throws an [ArgumentError] if [languageVersion] is
   /// earlier than [earliestSupportedLanguageVersion] or
   /// later than [latestSupportedLanguageVersion].
+  /// To get `null` in that case, use [DartKeywords.forVersionOrNull].
   factory DartKeywords.forVersion(LanguageVersion languageVersion) {
+    final keywords = forVersionOrNull(languageVersion);
+    if (keywords != null) {
+      return keywords;
+    }
+
     if (languageVersion < earliestSupportedLanguageVersion) {
       throw ArgumentError.value(
         languageVersion,
@@ -90,13 +96,26 @@ final class DartKeywords {
         'Language version must be at least $earliestSupportedLanguageVersion.',
       );
     }
-    if (languageVersion > latestSupportedLanguageVersion) {
-      throw ArgumentError.value(
-        languageVersion,
-        'languageVersion',
-        'Language version must not exceed $latestSupportedLanguageVersion.',
-      );
+    throw ArgumentError.value(
+      languageVersion,
+      'languageVersion',
+      'Language version must not exceed $latestSupportedLanguageVersion.',
+    );
+  }
+
+  /// Returns the keywords at [languageVersion],
+  /// or `null` if this package doesn't support that version.
+  ///
+  /// For versions from [earliestSupportedLanguageVersion] through
+  /// [latestSupportedLanguageVersion], inclusive,
+  /// the result contains the same keywords as [DartKeywords.forVersion].
+  @useResult
+  static DartKeywords? forVersionOrNull(LanguageVersion languageVersion) {
+    if (languageVersion < earliestSupportedLanguageVersion ||
+        languageVersion > latestSupportedLanguageVersion) {
+      return null;
     }
+
     final filteredKeywords = <String, DartKeyword>{
       for (final keyword in internalKeywords)
         if (keyword.appliesTo(languageVersion)) keyword.name: keyword,
@@ -108,7 +127,7 @@ final class DartKeywords {
   /// Creates an instance with the given [_keywords] at [languageVersion].
   ///
   /// The [_keywords] must already be filtered to [languageVersion] and
-  /// keyed by name, as [DartKeywords.forVersion] does.
+  /// keyed by name, as [forVersionOrNull] does.
   const DartKeywords._(this.languageVersion, this._keywords);
 
   /// All keywords at [languageVersion].

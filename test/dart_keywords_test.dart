@@ -31,6 +31,34 @@ void main() {
     });
   });
 
+  group('DartKeywords.forVersionOrNull', () {
+    for (final version in const <LanguageVersion>[
+      DartKeywords.earliestSupportedLanguageVersion,
+      DartKeywords.latestSupportedLanguageVersion,
+    ]) {
+      test('accepts Dart $version at the boundary of the supported range', () {
+        final keywords = DartKeywords.forVersionOrNull(version);
+        expect(keywords?.languageVersion, version);
+      });
+    }
+
+    test('returns the keywords available at the requested version', () {
+      const version = LanguageVersion.literal(2, 19);
+      final keywords = DartKeywords.forVersionOrNull(version);
+      expect(keywords?.languageVersion, version);
+      expect(keywords?.byName('class')?.kind, DartKeywordKind.reserved);
+      expect(keywords?.byName('sealed'), isNull);
+    });
+
+    test('returns null for versions below the supported range', () {
+      expect(DartKeywords.forVersionOrNull(const .literal(0, 9)), isNull);
+    });
+
+    test('returns null for versions above the supported range', () {
+      expect(DartKeywords.forVersionOrNull(const .literal(3, 15)), isNull);
+    });
+  });
+
   test('DartKeywords.latest uses the latest supported version', () {
     expect(
       DartKeywords.latest.languageVersion,
