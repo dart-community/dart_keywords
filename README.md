@@ -111,6 +111,14 @@ void main() {
 }
 ```
 
+If the version might be newer than this package supports,
+you can fall back to the latest keywords it knows about.
+They won't reflect any keyword changes in the newer version.
+
+```dart
+final keywords = DartKeywords.forVersionOrNull(version) ?? DartKeywords.latest;
+```
+
 ### Find out if a keyword can be used as an identifier
 
 Look up a keyword with `byName` and check its `kind` to
